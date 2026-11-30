@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-11-30T20:34:49.768Z",
+  "_syncedAt": "2026-11-30T20:35:23.952Z",
   "stocks": [
     {
       "ticker": "JEPQ",
@@ -520,7 +520,7 @@
       "paymentFrequency": "monthly",
       "exDividendDate": "2026-12-21",
       "id": 168,
-      "shares": 19.819246,
+      "shares": 67.898426,
       "avgCost": null,
       "manualDate": true,
       "manualDivShare": false,
