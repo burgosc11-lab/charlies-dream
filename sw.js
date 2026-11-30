@@ -1,8 +1,12 @@
 'use strict';
-const CACHE = 'the-list-v37';
+const CACHE = 'the-list-v38';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['index.html', 'icon-192.png'])));
+  // cache:'reload' bypasses the browser's HTTP cache so a new version never
+  // stores a stale copy of the page.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(
+    ['index.html', 'icon-192.png'].map(u => new Request(u, { cache: 'reload' }))
+  )));
   self.skipWaiting();
 });
 
@@ -22,6 +26,23 @@ self.addEventListener('fetch', e => {
   if (!e.request.url.startsWith(self.location.origin)) return;
   // Live data must always come from the network (and not pile up in the cache).
   if (new URL(e.request.url).pathname.endsWith('/data.json')) return;
+  // The page itself: network first (always the latest version when online),
+  // cached copy only when offline.
+  const isPage = e.request.mode === 'navigate' ||
+    new URL(e.request.url).pathname.endsWith('.html');
+  if (isPage) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-store' }).then(resp => {
+        if (resp && resp.ok) {
+          const clone = resp.clone();
+          caches.open(CACHE).then(c => c.put('index.html', clone));
+        }
+        return resp;
+      }).catch(() => caches.match('index.html'))
+    );
+    return;
+  }
+  // Icons and other static files: cache first.
   e.respondWith(
     caches.match(e.request).then(cached => {
       return cached || fetch(e.request).then(resp => {

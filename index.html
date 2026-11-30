@@ -692,7 +692,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v34';
+const APP_VERSION='v35';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -806,17 +806,21 @@ function setupGhSync(){
           else alert('⚠ Token saved but push failed ('+code+') — check the token has Contents: Read & write permission on the charlies-dream repo.');
         });
       }
+      const strip=a=>JSON.stringify((a||[]).map(({id,...r})=>r));
       if(!remote||!remote.stocks){
         pushLocal();                       // Nothing on GitHub yet
-      }else if(localAt==='0'){
-        // This device has never synced — let the user pick, never overwrite silently
-        const when=remoteAt!=='0'?new Date(remoteAt).toLocaleString():'unknown date';
-        if(confirm('GitHub has a saved portfolio (last synced '+when+').\n\nOK = load it onto this device (replaces this device\'s data)\nCancel = upload this device\'s data to GitHub instead'))applyRemote();
-        else pushLocal();
-      }else if(remoteAt>localAt){
-        applyRemote();                     // Another device synced more recently
+      }else if(strip(remote.stocks)===strip(stocks)){
+        if(remote._syncedAt)localStorage.setItem(SK+'_ghat',remote._syncedAt);
+        setSyncStatus('ok');alert('✓ Sync enabled! This device already matches GitHub.');
       }else{
-        pushLocal();                       // This device is as new or newer — keep its edits
+        // The two copies differ — never pick silently on token setup
+        const fmt=t=>t&&t!=='0'?new Date(t).toLocaleString():'never';
+        const count=a=>a.filter(x=>x.shares).length;
+        if(confirm('This device and GitHub have different portfolios.\n\n'+
+          'GitHub: '+remote.stocks.length+' entries, '+count(remote.stocks)+' with shares (synced '+fmt(remoteAt)+')\n'+
+          'This device: '+stocks.length+' entries, '+count(stocks)+' with shares (last synced '+fmt(localAt)+')\n\n'+
+          'OK = load GitHub\'s copy onto this device\nCancel = keep this device\'s copy and upload it'))applyRemote();
+        else pushLocal();
       }
     });
   }else{
@@ -1500,8 +1504,9 @@ function urlB64ToUint8(b64){
 
 // Register service worker (enables offline use + push)
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').then(reg=>{
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
     console.log('SW registered, scope:',reg.scope);
+    reg.update().catch(()=>{});   // check for a new version on every open
     // Restore push subscription button state on every page load
     reg.pushManager.getSubscription().then(sub=>{
       if(!sub) return;
