@@ -692,7 +692,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v35';
+const APP_VERSION='v36';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -1162,44 +1162,38 @@ function renderTable(){
   tb.innerHTML=html;
 }
 
-// ── SHARE ROLLOVER ──
-// When a ticker's ex-div date is "passed" and shares are set on it,
-// automatically move those shares to the earliest upcoming entry for
-// the same ticker. If no upcoming entry exists (date not announced yet),
-// shares stay put and are not moved.
+// ── Carry-forward rule (runs on every render) ──
+// Each ticker has ONE current entry: its soonest upcoming ex-date, or — when
+// nothing is announced — its most recent past ex-date. Shares, average cost
+// and tier always live on that entry. Older past entries are removed, and
+// undated placeholders go once a dated entry exists. Later upcoming entries
+// (confirmed future dates) are kept for their alerts but hold no shares.
 function rollShares(){
-  let changed=false;
-  const tickers=[...new Set(stocks.map(s=>s.ticker))];
-  tickers.forEach(ticker=>{
+  const before=JSON.stringify(stocks);
+  const drop=new Set();
+  [...new Set(stocks.map(s=>s.ticker))].forEach(ticker=>{
     const all=stocks.filter(s=>s.ticker===ticker);
-    // upcoming entries for this ticker, sorted earliest first
-    const upcoming=all
-      .filter(s=>s.exDividendDate&&classify(s.exDividendDate)==='upcoming')
-      .sort((a,b)=>new Date(a.exDividendDate)-new Date(b.exDividendDate));
-    // passed entries that carry shares, most recent first
-    const passedWithShares=all
-      .filter(s=>classify(s.exDividendDate)==='passed'&&s.shares!=null)
-      .sort((a,b)=>new Date(b.exDividendDate)-new Date(a.exDividendDate));
-    if(!passedWithShares.length)return; // nothing to roll
-    if(!upcoming.length)return;         // no future date announced — wait
-    // Move shares from the most-recently-passed entry to the earliest upcoming
-    const target=upcoming[0];
-    if(target.shares==null){target.shares=passedWithShares[0].shares;changed=true;}
-    // Clear shares from ALL passed entries for this ticker to prevent double-counting
-    passedWithShares.forEach(s=>{if(s.shares!=null){s.shares=null;changed=true;}});
+    const dated=all.filter(s=>s.exDividendDate);
+    const upcoming=dated.filter(s=>classify(s.exDividendDate)==='upcoming')
+      .sort((x,y)=>x.exDividendDate.localeCompare(y.exDividendDate));
+    const passed=dated.filter(s=>classify(s.exDividendDate)==='passed')
+      .sort((x,y)=>y.exDividendDate.localeCompare(x.exDividendDate));
+    const current=upcoming[0]||passed[0]||all[0];
+    const holders=all.filter(s=>s.shares!=null).sort((x,y)=>(y.shares||0)-(x.shares||0));
+    const donor=holders[0];
+    if(current.shares==null&&donor)current.shares=donor.shares;
+    if(current.avgCost==null){const c=(donor&&donor.avgCost!=null)?donor:all.find(s=>s.avgCost!=null);if(c)current.avgCost=c.avgCost;}
+    if(!current.tier){const t=(donor&&donor.tier)?donor:all.find(s=>s.tier);if(t)current.tier=t.tier;}
+    all.forEach(s=>{
+      if(s===current)return;
+      s.shares=null;                                   // one holder per ticker — no double counting
+      const isPassed=s.exDividendDate&&classify(s.exDividendDate)==='passed';
+      const isPlaceholder=!s.exDividendDate&&current.exDividendDate;
+      if(isPassed||isPlaceholder)drop.add(s);
+    });
   });
-  // Rule 2: remove stale shell entries — passed + null shares + ticker has a confirmed upcoming entry
-  const tickersWithUpcoming=new Set(
-    stocks.filter(s=>classify(s.exDividendDate)==='upcoming').map(s=>s.ticker)
-  );
-  const before=stocks.length;
-  stocks=stocks.filter(s=>
-    classify(s.exDividendDate)!=='passed' || // keep all non-passed rows
-    s.shares!=null ||                         // keep passed rows that still hold shares
-    !tickersWithUpcoming.has(s.ticker)        // keep passed rows with no upcoming sibling
-  );
-  if(stocks.length!==before)changed=true;
-  if(changed)save(stocks);
+  if(drop.size)stocks=stocks.filter(s=>!drop.has(s));
+  if(JSON.stringify(stocks)!==before)save(stocks);
 }
 
 function renderAll(){rollShares();renderCards();renderTable();updateSummary();checkNotifications();}
@@ -1291,6 +1285,19 @@ async function fetchLiveData(){
 
 function applyLiveData(live){
   if(!live||!live.tickers)return false;
+  // Past-date bookkeeping: if the daily data shows a newer ex-date that is
+  // today or already passed, and the app has nothing on/after it, move the
+  // ticker's latest entry to that date. Future dates are NOT applied here —
+  // they go through TradingView verification + approval (Verify new ex-dates).
+  const _t=new Date(),todayS=_t.getFullYear()+'-'+String(_t.getMonth()+1).padStart(2,'0')+'-'+String(_t.getDate()).padStart(2,'0');
+  Object.entries(live.tickers).forEach(([ticker,f])=>{
+    const L=f&&f.exDividendDate;
+    if(!L||L>todayS)return;
+    const all=stocks.filter(s=>s.ticker===ticker);
+    if(!all.length||all.some(s=>s.exDividendDate&&s.exDividendDate>=L))return;
+    const latest=all.filter(s=>s.exDividendDate).sort((x,y)=>y.exDividendDate.localeCompare(x.exDividendDate))[0]||all[0];
+    latest.exDividendDate=L;latest.manualDate=false;
+  });
   stocks=stocks.map(s=>{
     const f=live.tickers[s.ticker];
     if(!f)return s;
@@ -1695,7 +1702,8 @@ async function subscribePush(){
       id: newId(),
       exDividendDate: a.new_ex_date,
       shares: donor.shares,
-      avgCost: null,
+      avgCost: donor.avgCost ?? null,
+      tier: donor.tier || existing[0].tier,
       manualDate: true,
       manualDivShare: false,
     });
