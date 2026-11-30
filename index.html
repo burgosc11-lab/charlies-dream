@@ -284,6 +284,19 @@ tbody tr:hover .row-del{opacity:1}
 .import-entry .ie-detail{color:var(--muted,#888);font-size:12px;margin-top:3px}
 .import-entry.ie-done{opacity:.45}
 .import-entry.ie-done .ie-ticker::after{content:' ✓';color:#4ade80;font-size:12px}
+.ie-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ie-tv{font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;letter-spacing:.03em;white-space:nowrap}
+.ie-tv.match{background:#e8f5ee;color:var(--green);border:1px solid #a8d8bb}
+.ie-tv.mismatch{background:#fde8e8;color:var(--red);border:1px solid #e0a8a8}
+.ie-tv.unverified{background:var(--surface,#eee);color:var(--muted,#888);border:1px solid var(--border,#ccc)}
+.ie-official{font-size:10px;color:var(--green);font-weight:600;margin-left:4px}
+.ie-warn{font-size:11px;color:var(--red);margin-top:6px}
+.ie-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ie-actions a,.ie-actions button{font-size:12px;padding:7px 12px;border-radius:8px;border:1px solid var(--border,#ccc);background:var(--surface,#f2f2f2);color:inherit;text-decoration:none;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:4px}
+.ie-actions .ie-approve{background:var(--accent,#1a7a65);color:#fff;border-color:var(--accent,#1a7a65)}
+.ie-actions .ie-approve:disabled{opacity:.35;cursor:not-allowed}
+.ie-actions .ie-opened{border-color:var(--green);color:var(--green)}
+.ie-lockhint{font-size:11px;color:var(--muted,#888);margin-top:6px}
 
 </style>
 </head>
@@ -679,7 +692,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v33';
+const APP_VERSION='v34';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -1580,38 +1593,8 @@ async function subscribePush(){
       pending = (d.additions || []).filter(a => a && a.id && a.new_ex_date);
       const applied = JSON.parse(localStorage.getItem(APK)||'[]');
 
-      // AUTO_ADD: app date already passed + scraper found upcoming date — apply silently
-      const autoEntries = pending.filter(a => a.auto_apply && !applied.includes(a.id));
-      if(autoEntries.length){
-        let changed = false;
-        autoEntries.forEach(a => {
-          const existing = stocks.filter(s => s.ticker === a.ticker);
-          if(!existing.length) return;
-          const alreadyIn = stocks.some(s => s.ticker === a.ticker && s.exDividendDate === a.new_ex_date);
-          if(!alreadyIn){
-            const donor1 = existing.reduce((b,s)=>((s.shares||0)>(b.shares||0)?s:b), existing[0]);
-            stocks.push({
-              ...existing[0],
-              id: newId(),
-              exDividendDate: a.new_ex_date,
-              shares: donor1.shares,
-              avgCost: null,
-              manualDate: true,
-              manualDivShare: false,
-            });
-            donor1.shares = null;
-            changed = true;
-          }
-          applied.push(a.id);
-        });
-        if(changed){
-          save(stocks);
-          localStorage.setItem(APK, JSON.stringify(applied));
-          try{ renderAll(); }catch(e){ try{ render(); }catch(e2){} }
-        } else {
-          localStorage.setItem(APK, JSON.stringify(applied));
-        }
-      }
+      // Rule: no date is applied silently. Every new ex-date must be checked
+      // against its TradingView link and approved by hand (see openImportModal).
 
       // Silently mark as applied any entry whose date is already in stocks
       // (covers the case where the user manually edited the date instead of using the import button)
@@ -1625,7 +1608,7 @@ async function subscribePush(){
       }
 
       // Badge: only show for manual-review entries (auto_apply:false) not yet in stocks
-      const unapplied = pending.filter(a => !a.auto_apply && !applied.includes(a.id));
+      const unapplied = pending.filter(a => !applied.includes(a.id));
       const btn   = document.getElementById('import-btn');
       const badge = document.getElementById('import-badge');
       if(unapplied.length){
@@ -1637,64 +1620,128 @@ async function subscribePush(){
     }catch(e){}
   }
 
+  // ── Verification gate ──
+  // Each pending date shows the scraper's TradingView cross-check. Approve stays
+  // locked until you open that ticker's TradingView dividends page.
+  const TVK = 'charlies_dream_tv_opened_v1';
+  function tvOpened(){ try{ return JSON.parse(localStorage.getItem(TVK)||'[]'); }catch(e){ return []; } }
+  function tvVerifyUrl(a){
+    const sym = a.tv_symbol ? a.tv_symbol.replace(':','-') : (TV_SYM[a.ticker]||a.ticker);
+    return 'https://www.tradingview.com/symbols/'+sym+'/financials-dividends/';
+  }
+  const TV_LABEL = {MATCH:'✓ TradingView match', MISMATCH:'✗ TradingView mismatch', UNVERIFIED:'? Not on TradingView'};
+
+  function entryHtml(a, done, opened){
+    const st = a.tv_status || 'UNVERIFIED';
+    const amt = (a.scraped_amount && a.scraped_amount!=='N/A') ? ' · $'+a.scraped_amount : '';
+    const src = '<a href="'+a.source_url+'" target="_blank" style="color:inherit;opacity:.7">source ↗</a>'+
+                (a.source_official ? '<span class="ie-official">official IR</span>' : '');
+    const warn = st==='MISMATCH'
+      ? '<div class="ie-warn">TradingView shows '+(a.tv_ex_date||'a different date')+' — check carefully before approving.</div>' : '';
+    const actions = done ? '' :
+      '<div class="ie-actions">'+
+        '<a href="'+tvVerifyUrl(a)+'" target="_blank" class="'+(opened?'ie-opened':'')+'" onclick="markTvOpened(\''+a.id+'\')">'+(opened?'✓ ':'')+'Open TradingView ↗</a>'+
+        '<button class="ie-approve" id="ie-ap-'+a.id+'" '+(opened?'':'disabled')+' onclick="approvePending(\''+a.id+'\')">Approve</button>'+
+        '<button onclick="dismissPending(\''+a.id+'\')">Dismiss</button>'+
+      '</div>'+
+      (opened ? '' : '<div class="ie-lockhint" id="ie-hint-'+a.id+'">Open the TradingView link to unlock Approve.</div>');
+    return '<div class="import-entry'+(done?' ie-done':'')+'" id="ie-'+a.id+'">'+
+      '<div class="ie-head"><div class="ie-ticker">'+a.ticker+'</div>'+
+        '<span class="ie-tv '+st.toLowerCase()+'">'+(TV_LABEL[st]||st)+'</span></div>'+
+      '<div class="ie-detail">New ex-date: <strong>'+a.new_ex_date+'</strong>'+amt+' · '+src+'</div>'+
+      warn+actions+
+    '</div>';
+  }
+
   window.openImportModal = function(){
     const applied = JSON.parse(localStorage.getItem(APK)||'[]');
+    const opened  = tvOpened();
     const body = document.getElementById('import-modal-body');
     if(!pending.length){
       body.innerHTML='<p style="padding:8px;color:var(--muted)">No pending additions.</p>';
     } else {
-      body.innerHTML = pending.map(a=>{
-        const done = applied.includes(a.id);
-        return '<div class="import-entry'+(done?' ie-done':'')+'">'+
-          '<div class="ie-ticker">'+a.ticker+'</div>'+
-          '<div class="ie-detail">New ex-date: <strong>'+a.new_ex_date+'</strong>'+
-          (a.scraped_amount && a.scraped_amount!=='N/A' ? ' &nbsp;·&nbsp; $'+a.scraped_amount : '')+
-          ' &nbsp;·&nbsp; <a href="'+a.source_url+'" target="_blank" '+
-          'style="color:inherit;opacity:.7">source ↗</a></div>'+
-          '</div>';
-      }).join('');
+      const order = {MISMATCH:0, UNVERIFIED:1, MATCH:2};
+      const list = [...pending].sort((x,y)=>
+        (applied.includes(x.id)-applied.includes(y.id)) ||
+        ((order[x.tv_status]??1)-(order[y.tv_status]??1)) ||
+        x.new_ex_date.localeCompare(y.new_ex_date));
+      body.innerHTML = list.map(a=>entryHtml(a, applied.includes(a.id), opened.includes(a.id))).join('');
     }
-    const unapplied = pending.filter(a=>!applied.includes(a.id));
-    document.getElementById('import-apply-btn').disabled = !unapplied.length;
+    updateApproveAllBtn();
     document.getElementById('import-overlay').classList.add('show');
+  };
+
+  window.markTvOpened = function(id){
+    const o = tvOpened();
+    if(!o.includes(id)){ o.push(id); try{ localStorage.setItem(TVK, JSON.stringify(o)); }catch(e){} }
+    const b = document.getElementById('ie-ap-'+id); if(b) b.disabled = false;
+    const h = document.getElementById('ie-hint-'+id); if(h) h.remove();
+    updateApproveAllBtn();
+  };
+
+  function applyEntry(a){
+    const existing = stocks.filter(s=>s.ticker===a.ticker);
+    if(!existing.length) return;
+    const alreadyIn = stocks.some(s=>s.ticker===a.ticker && s.exDividendDate===a.new_ex_date);
+    if(alreadyIn) return;
+    const donor = existing.reduce((b,s)=>((s.shares||0)>(b.shares||0)?s:b), existing[0]);
+    stocks.push({
+      ...existing[0],
+      id: newId(),
+      exDividendDate: a.new_ex_date,
+      shares: donor.shares,
+      avgCost: null,
+      manualDate: true,
+      manualDivShare: false,
+    });
+    donor.shares = null;
+  }
+
+  function finish(ids){
+    const applied = JSON.parse(localStorage.getItem(APK)||'[]');
+    ids.forEach(id=>{ if(!applied.includes(id)) applied.push(id); });
+    localStorage.setItem(APK, JSON.stringify(applied));
+    save(stocks);
+    try{ renderAll(); }catch(e){}
+    checkPending();
+    openImportModal();   // refresh the list in place
+  }
+
+  window.approvePending = function(id){
+    if(!tvOpened().includes(id)){ alert('Open the TradingView link for this ticker first.'); return; }
+    const a = pending.find(p=>p.id===id); if(!a) return;
+    if(a.tv_status==='MISMATCH' &&
+       !confirm(a.ticker+': scraper says '+a.new_ex_date+' but TradingView shows '+(a.tv_ex_date||'a different date')+'.\n\nApprove '+a.new_ex_date+' anyway?')) return;
+    applyEntry(a);
+    finish([id]);
+  };
+
+  window.dismissPending = function(id){
+    // Marks the date as handled without adding it.
+    finish([id]);
+  };
+
+  function approvable(){
+    const applied = JSON.parse(localStorage.getItem(APK)||'[]'), opened = tvOpened();
+    return pending.filter(a=>!applied.includes(a.id) && opened.includes(a.id) && a.tv_status==='MATCH');
+  }
+  function updateApproveAllBtn(){
+    const b = document.getElementById('import-apply-btn'); if(!b) return;
+    const n = approvable().length;
+    b.disabled = !n;
+    b.textContent = n ? 'Approve '+n+' verified' : 'Approve verified';
+  }
+
+  // Footer button: approves only TradingView MATCH entries whose link you've opened.
+  window.applyAllPending = function(){
+    const list = approvable();
+    if(!list.length) return;
+    list.forEach(applyEntry);
+    finish(list.map(a=>a.id));
   };
 
   window.closeImportModal = function(){
     document.getElementById('import-overlay').classList.remove('show');
-  };
-
-  window.applyAllPending = function(){
-    const applied  = JSON.parse(localStorage.getItem(APK)||'[]');
-    const unapplied = pending.filter(a=>!applied.includes(a.id));
-    unapplied.forEach(a=>{
-      const existing = stocks.filter(s=>s.ticker===a.ticker);
-      if(!existing.length) return;
-      const alreadyIn = stocks.some(s=>s.ticker===a.ticker && s.exDividendDate===a.new_ex_date);
-      if(!alreadyIn){
-        const donor2 = existing.reduce((b,s)=>((s.shares||0)>(b.shares||0)?s:b), existing[0]);
-        stocks.push({
-          ...existing[0],
-          id: newId(),
-          exDividendDate: a.new_ex_date,
-          shares: donor2.shares,
-          avgCost: null,
-          manualDate: true,
-          manualDivShare: false,
-        });
-        donor2.shares = null;
-      }
-      applied.push(a.id);
-    });
-    save(stocks);
-    localStorage.setItem(APK, JSON.stringify(applied));
-    closeImportModal();
-    checkPending();
-    // re-render — try common function names used in the app
-    try{ renderAll(); }catch(e){
-      try{ render(); }catch(e2){
-        try{ buildCards(); }catch(e3){ location.reload(); }
-      }
-    }
   };
 
   // Run on load + refresh
@@ -1721,14 +1768,14 @@ async function subscribePush(){
   <div class="modal-box">
     <div class="modal-hdr">
       <div class="drag-bar"></div>
-      <div class="modal-title">Import pending dates</div>
+      <div class="modal-title">Verify new ex-dates</div>
       <button class="modal-close" onclick="closeImportModal()">&#215;</button>
     </div>
     <div class="modal-body" id="import-modal-body" style="padding:12px"></div>
     <div class="modal-ftr">
       <div class="modal-actions">
         <button onclick="closeImportModal()">Cancel</button>
-        <button id="import-apply-btn" onclick="applyAllPending()">Apply All</button>
+        <button id="import-apply-btn" onclick="applyAllPending()">Approve verified</button>
       </div>
     </div>
   </div>
