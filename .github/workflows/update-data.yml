@@ -1,8 +1,11 @@
 name: Update Dividend Data
 
 on:
+  # Weekdays at 10:17 UTC (3:17 AM Mountain). GitHub often delays scheduled
+  # runs by hours, so this starts early and off the busy :00/:30 marks —
+  # alerts should still land well before the 2 PM Mountain market close.
   schedule:
-    - cron: '30 13 * * 1-5'
+    - cron: '17 10 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -11,11 +14,12 @@ permissions:
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -30,5 +34,33 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff --staged --quiet || git commit -m "📊 Update dividend data — $(date -u '+%Y-%m-%d') UTC"
-          git push
+          if git diff --staged --quiet; then
+            echo "data.json unchanged — nothing to commit"
+            exit 0
+          fi
+          git commit -m "📊 Update dividend data — $(date -u '+%Y-%m-%d') UTC"
+          # The app can push portfolio.json while this job runs; rebase first
+          # so that sync doesn't make this push fail.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          echo "::error::Could not push data.json after 3 attempts"
+          exit 1
+
+      # ── Dividend alerts ──
+      # Runs in the same job (pushes made by this workflow can't trigger
+      # another workflow), reading the data.json fetched above.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Send dividend push notifications
+        env:
+          VAPID_PUBLIC_KEY:  ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT:     ${{ secrets.VAPID_SUBJECT }}
+        run: |
+          git pull --rebase origin main   # pick up the latest portfolio.json
+          npm install --no-save web-push
+          node notify.js

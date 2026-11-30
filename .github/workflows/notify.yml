@@ -1,16 +1,14 @@
-name: Dividend Push Notifications
+name: Dividend Push Notifications (manual test)
 
+# Daily alerts now run inside update-data.yml. This workflow is kept for
+# sending a test push from the Actions tab.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'notifications.json'   # fires at 9am when scraper pushes
   workflow_dispatch:
     inputs:
       test:
         description: 'Send test push (bypasses date check)'
         required: false
-        default: 'false'
+        default: 'true'
 
 jobs:
   notify:

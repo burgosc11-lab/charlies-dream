@@ -51,21 +51,37 @@ if (fs.existsSync(subPath)) {
   process.exit(0);
 }
 
-// ── Load portfolio.json ──
-// portfolio.json has structure: { _syncedAt, stocks: [{ticker, exDividendDate, ...}] }
-const portfolioPath = path.join(__dirname, 'portfolio.json');
-if (!fs.existsSync(portfolioPath)) {
-  console.log('portfolio.json not found — no ex-dates to check. Run the app once to sync.');
-  process.exit(0);
+// ── Load ex-dates ──
+// Two sources, merged:
+//   portfolio.json — the user's watchlist, synced from the app (includes
+//                    manually entered dates and up to 4 entries per ticker)
+//   data.json      — fresh ex-dates fetched by fetch-dividends.py every weekday
+// If portfolio.json exists, only tickers on the watchlist are alerted.
+function readJson(file) {
+  const p = path.join(__dirname, file);
+  if (!fs.existsSync(p)) return null;
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+  catch (e) { console.error('Failed to parse ' + file + ':', e.message); return null; }
 }
 
-let entries = [];
-try {
-  const raw = JSON.parse(fs.readFileSync(portfolioPath, 'utf8'));
-  entries = Array.isArray(raw) ? raw : (raw.stocks || []);
-} catch (e) {
-  console.error('Failed to parse portfolio.json:', e.message);
-  process.exit(1);
+const portfolio = readJson('portfolio.json');
+const portfolioEntries = portfolio
+  ? (Array.isArray(portfolio) ? portfolio : (portfolio.stocks || []))
+  : [];
+const watchlist = new Set(portfolioEntries.map(e => e.ticker));
+
+const live = readJson('data.json');
+const liveEntries = live && live.tickers
+  ? Object.entries(live.tickers)   // the ticker symbol is the object key
+      .filter(([sym, t]) => t && t.exDividendDate && (!watchlist.size || watchlist.has(sym)))
+      .map(([sym, t]) => ({ ticker: sym, exDividendDate: t.exDividendDate }))
+  : [];
+
+const entries = [...portfolioEntries, ...liveEntries];
+console.log(`Ex-dates loaded: ${portfolioEntries.length} from portfolio.json, ${liveEntries.length} from data.json`);
+if (!entries.length) {
+  console.log('No ex-dates to check. Done.');
+  process.exit(0);
 }
 
 // ── MARKET HOLIDAYS (keep in sync with index.html) ──
@@ -156,6 +172,9 @@ webpush.sendNotification(subscription, JSON.stringify({ title, body }))
   })
   .catch(e => {
     console.error('Push failed:', e.statusCode, e.body || e.message);
+    if (e.statusCode === 404 || e.statusCode === 410) {
+      console.error('::warning::Push subscription has expired. Open the app on your phone → Alerts → Subscribe to renew it.');
+    }
     // Exit 0 so the workflow doesn't fail — a stale subscription is expected occasionally
     process.exit(0);
   });

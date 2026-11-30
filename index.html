@@ -679,7 +679,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v31';
+const APP_VERSION='v32';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -776,21 +776,34 @@ function setupGhSync(){
     localStorage.setItem(GH_TK_KEY,trimmed);
     setSyncStatus('syncing');
     ghFetchPortfolio().then(remote=>{
-      if(remote&&remote.stocks){
-        // GitHub has data — always apply it on manual setup
+      const localAt=localStorage.getItem(SK+'_ghat')||'0';
+      const remoteAt=(remote&&remote._syncedAt)||'0';
+      function applyRemote(){
         stocks=remote.stocks;
         stocks.forEach(r=>{if(!r.id)r.id=newId();else uid=Math.max(uid,r.id+1);});
         try{localStorage.setItem(SK,JSON.stringify(stocks));}catch(e){}
         if(remote._syncedAt)localStorage.setItem(SK+'_ghat',remote._syncedAt);
         renderAll();setSyncStatus('ok');
         alert('✓ Sync enabled! Portfolio loaded from GitHub.');
-      } else {
-        // Nothing on GitHub yet — push this device's data
-        ghPushPortfolio(stocks).then(ok=>{
-          setSyncStatus(ok?'ok':'err');
-          if(ok)alert('✓ Sync enabled! Your portfolio has been saved to GitHub.');
-          else alert('⚠ Token saved but push failed — check the token has Contents: Read & write permission on the charlies-dream repo.');
+      }
+      function pushLocal(){
+        ghPushPortfolio(stocks).then(code=>{
+          setSyncStatus(code);
+          if(code==='ok')alert('✓ Sync enabled! This device\'s portfolio has been saved to GitHub.');
+          else alert('⚠ Token saved but push failed ('+code+') — check the token has Contents: Read & write permission on the charlies-dream repo.');
         });
+      }
+      if(!remote||!remote.stocks){
+        pushLocal();                       // Nothing on GitHub yet
+      }else if(localAt==='0'){
+        // This device has never synced — let the user pick, never overwrite silently
+        const when=remoteAt!=='0'?new Date(remoteAt).toLocaleString():'unknown date';
+        if(confirm('GitHub has a saved portfolio (last synced '+when+').\n\nOK = load it onto this device (replaces this device\'s data)\nCancel = upload this device\'s data to GitHub instead'))applyRemote();
+        else pushLocal();
+      }else if(remoteAt>localAt){
+        applyRemote();                     // Another device synced more recently
+      }else{
+        pushLocal();                       // This device is as new or newer — keep its edits
       }
     });
   }else{

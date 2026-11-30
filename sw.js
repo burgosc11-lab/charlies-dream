@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'the-list-v34';
+const CACHE = 'the-list-v35';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['index.html', 'icon-192.png'])));
@@ -20,6 +20,8 @@ self.addEventListener('fetch', e => {
   // Only serve/cache same-origin requests (app shell).
   // External API calls (GitHub, fonts, CDN) go straight to network — no SW cache.
   if (!e.request.url.startsWith(self.location.origin)) return;
+  // Live data must always come from the network (and not pile up in the cache).
+  if (new URL(e.request.url).pathname.endsWith('/data.json')) return;
   e.respondWith(
     caches.match(e.request).then(cached => {
       return cached || fetch(e.request).then(resp => {
