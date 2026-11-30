@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T19:53:35.654560",
+  "generated_at": "2026-11-30T20:04:35.898899",
   "additions": [
     {
       "id": "arr_20261215",
@@ -7,7 +7,12 @@
       "new_ex_date": "2026-12-15",
       "scraped_amount": 0.24,
       "source_url": "https://stockanalysis.com/stocks/arr/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466932",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:ARR",
+      "tv_ex_date": "2026-12-15",
+      "tv_amount": 0.239999995,
+      "detected_at": "2026-11-30T20:04:35.721977",
       "auto_apply": false
     },
     {
@@ -16,7 +21,12 @@
       "new_ex_date": "2027-03-15",
       "scraped_amount": 0.09,
       "source_url": "https://stockanalysis.com/stocks/bcic/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466946",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NASDAQ:BCIC",
+      "tv_ex_date": "2026-12-15",
+      "tv_amount": 0.0900000036,
+      "detected_at": "2026-11-30T20:04:35.722060",
       "auto_apply": false
     },
     {
@@ -25,7 +35,12 @@
       "new_ex_date": "2027-03-12",
       "scraped_amount": 0.25,
       "source_url": "https://stockanalysis.com/stocks/bst/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466950",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:BST",
+      "tv_ex_date": "2026-12-04",
+      "tv_amount": 2.36179996,
+      "detected_at": "2026-11-30T20:04:35.722122",
       "auto_apply": false
     },
     {
@@ -34,7 +49,12 @@
       "new_ex_date": "2027-03-12",
       "scraped_amount": 0.0525,
       "source_url": "https://stockanalysis.com/stocks/btx/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466954",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:BTX",
+      "tv_ex_date": "2026-12-11",
+      "tv_amount": 0.0524999984,
+      "detected_at": "2026-11-30T20:04:35.722182",
       "auto_apply": false
     },
     {
@@ -43,7 +63,12 @@
       "new_ex_date": "2027-03-12",
       "scraped_amount": 0.09,
       "source_url": "https://stockanalysis.com/stocks/cion/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466957",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:CION",
+      "tv_ex_date": "2026-12-11",
+      "tv_amount": 0.100000001,
+      "detected_at": "2026-11-30T20:04:35.722237",
       "auto_apply": false
     },
     {
@@ -52,7 +77,12 @@
       "new_ex_date": "2026-12-15",
       "scraped_amount": 0.2534,
       "source_url": "https://stockanalysis.com/stocks/cswc/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466961",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:CSWC",
+      "tv_ex_date": "2026-12-15",
+      "tv_amount": 0.253399998,
+      "detected_at": "2026-11-30T20:04:35.722296",
       "auto_apply": false
     },
     {
@@ -61,7 +91,12 @@
       "new_ex_date": "2026-12-18",
       "scraped_amount": 0.10167,
       "source_url": "https://stockanalysis.com/stocks/doc/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466964",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:DOC",
+      "tv_ex_date": "2026-12-18",
+      "tv_amount": 0.101669997,
+      "detected_at": "2026-11-30T20:04:35.722352",
       "auto_apply": false
     },
     {
@@ -70,7 +105,12 @@
       "new_ex_date": "2026-12-31",
       "scraped_amount": 0.05,
       "source_url": "https://stockanalysis.com/stocks/earn/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466968",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:EARN",
+      "tv_ex_date": "2026-12-31",
+      "tv_amount": 0.0500000007,
+      "detected_at": "2026-11-30T20:04:35.722403",
       "auto_apply": false
     },
     {
@@ -79,7 +119,12 @@
       "new_ex_date": "2027-03-11",
       "scraped_amount": 0.06,
       "source_url": "https://stockanalysis.com/stocks/ecc/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466971",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:ECC",
+      "tv_ex_date": "2026-12-11",
+      "tv_amount": 0.0599999987,
+      "detected_at": "2026-11-30T20:04:35.722461",
       "auto_apply": false
     },
     {
@@ -88,7 +133,12 @@
       "new_ex_date": "2027-03-11",
       "scraped_amount": 0.11,
       "source_url": "https://stockanalysis.com/stocks/eic/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466974",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:EIC",
+      "tv_ex_date": "2026-12-11",
+      "tv_amount": 0.109999999,
+      "detected_at": "2026-11-30T20:04:35.722514",
       "auto_apply": false
     },
     {
@@ -97,7 +147,12 @@
       "new_ex_date": "2026-12-21",
       "scraped_amount": 0.08,
       "source_url": "https://stockanalysis.com/stocks/gain/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466977",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:GAIN",
+      "tv_ex_date": "2026-12-21",
+      "tv_amount": 0.0799999982,
+      "detected_at": "2026-11-30T20:04:35.722568",
       "auto_apply": false
     },
     {
@@ -106,7 +161,12 @@
       "new_ex_date": "2026-12-21",
       "scraped_amount": 0.15,
       "source_url": "https://stockanalysis.com/stocks/glad/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466980",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:GLAD",
+      "tv_ex_date": "2026-12-21",
+      "tv_amount": 0.150000006,
+      "detected_at": "2026-11-30T20:04:35.722651",
       "auto_apply": false
     },
     {
@@ -115,7 +175,12 @@
       "new_ex_date": "2026-12-21",
       "scraped_amount": 0.1,
       "source_url": "https://stockanalysis.com/stocks/good/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466983",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:GOOD",
+      "tv_ex_date": "2026-12-21",
+      "tv_amount": 0.100000001,
+      "detected_at": "2026-11-30T20:04:35.722707",
       "auto_apply": false
     },
     {
@@ -124,7 +189,12 @@
       "new_ex_date": "2027-02-18",
       "scraped_amount": 0.06,
       "source_url": "https://stockanalysis.com/stocks/hrzn/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466987",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NASDAQ:HRZN",
+      "tv_ex_date": "2026-12-16",
+      "tv_amount": 0.0599999987,
+      "detected_at": "2026-11-30T20:04:35.722763",
       "auto_apply": false
     },
     {
@@ -133,7 +203,12 @@
       "new_ex_date": "2026-12-21",
       "scraped_amount": 0.0467,
       "source_url": "https://stockanalysis.com/stocks/land/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466990",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:LAND",
+      "tv_ex_date": "2026-12-21",
+      "tv_amount": 0.0467000008,
+      "detected_at": "2026-11-30T20:04:35.722819",
       "auto_apply": false
     },
     {
@@ -142,7 +217,12 @@
       "new_ex_date": "2026-12-23",
       "scraped_amount": 0.19,
       "source_url": "https://stockanalysis.com/stocks/ltc/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466993",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:LTC",
+      "tv_ex_date": "2026-12-23",
+      "tv_amount": 0.189999998,
+      "detected_at": "2026-11-30T20:04:35.722872",
       "auto_apply": false
     },
     {
@@ -150,8 +230,13 @@
       "ticker": "MAIN",
       "new_ex_date": "2027-03-08",
       "scraped_amount": 0.27,
-      "source_url": "https://stockanalysis.com/stocks/main/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466996",
+      "source_url": "https://www.mainstcapital.com/investors/dividends",
+      "source_official": true,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:MAIN",
+      "tv_ex_date": "2026-12-08",
+      "tv_amount": 0.264999986,
+      "detected_at": "2026-11-30T20:04:35.722929",
       "auto_apply": false
     },
     {
@@ -160,7 +245,12 @@
       "new_ex_date": "2027-02-16",
       "scraped_amount": 0.115,
       "source_url": "https://stockanalysis.com/stocks/peco/dividend/",
-      "detected_at": "2026-11-30T19:53:35.466999",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NASDAQ:PECO",
+      "tv_ex_date": "2026-12-15",
+      "tv_amount": 0.115000002,
+      "detected_at": "2026-11-30T20:04:35.722980",
       "auto_apply": false
     },
     {
@@ -169,7 +259,12 @@
       "new_ex_date": "2026-12-03",
       "scraped_amount": 0.25,
       "source_url": "https://stockanalysis.com/stocks/sar/dividend/",
-      "detected_at": "2026-11-30T19:53:35.467003",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:SAR",
+      "tv_ex_date": "2026-12-03",
+      "tv_amount": 0.25,
+      "detected_at": "2026-11-30T20:04:35.723035",
       "auto_apply": false
     },
     {
@@ -178,7 +273,12 @@
       "new_ex_date": "2026-12-31",
       "scraped_amount": 0.0833,
       "source_url": "https://stockanalysis.com/stocks/scm/dividend/",
-      "detected_at": "2026-11-30T19:53:35.467006",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:SCM",
+      "tv_ex_date": "2026-12-31",
+      "tv_amount": 0.0833000019,
+      "detected_at": "2026-11-30T20:04:35.723087",
       "auto_apply": false
     },
     {
@@ -187,7 +287,12 @@
       "new_ex_date": "2027-03-15",
       "scraped_amount": 0.13,
       "source_url": "https://stockanalysis.com/stocks/spmc/dividend/",
-      "detected_at": "2026-11-30T19:53:35.467009",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:SPMC",
+      "tv_ex_date": "2026-12-15",
+      "tv_amount": 0.129999995,
+      "detected_at": "2026-11-30T20:04:35.723141",
       "auto_apply": false
     },
     {
@@ -196,7 +301,12 @@
       "new_ex_date": "2026-12-11",
       "scraped_amount": 0.17,
       "source_url": "https://stockanalysis.com/stocks/trin/dividend/",
-      "detected_at": "2026-11-30T19:53:35.467013",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:TRIN",
+      "tv_ex_date": "2026-12-11",
+      "tv_amount": 0.170000002,
+      "detected_at": "2026-11-30T20:04:35.723196",
       "auto_apply": false
     },
     {
@@ -205,7 +315,12 @@
       "new_ex_date": "2027-02-19",
       "scraped_amount": 0.475,
       "source_url": "https://stockanalysis.com/stocks/tyg/dividend/",
-      "detected_at": "2026-11-30T19:53:35.467016",
+      "source_official": false,
+      "tv_status": "MISMATCH",
+      "tv_symbol": "NYSE:TYG",
+      "tv_ex_date": "2026-12-23",
+      "tv_amount": 0.474999994,
+      "detected_at": "2026-11-30T20:04:35.723245",
       "auto_apply": false
     }
   ]
