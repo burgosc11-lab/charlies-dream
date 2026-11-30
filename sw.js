@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'the-list-v35';
+const CACHE = 'the-list-v36';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['index.html', 'icon-192.png'])));

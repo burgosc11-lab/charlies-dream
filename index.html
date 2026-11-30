@@ -679,7 +679,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v32';
+const APP_VERSION='v33';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -936,14 +936,23 @@ function prevBizDay(d){
 }
 
 // ── SMART NOTIFICATION LOGIC ──
+// Parse 'YYYY-MM-DD' as a LOCAL date. new Date('2026-12-07') is UTC midnight,
+// which in US time zones is the previous evening — shifting every alert a day.
+function parseYMD(s){const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(y,m-1,d);}
+
 function alertDateFor(exDateStr){
   if(!exDateStr) return null;
-  const ex=new Date(exDateStr); ex.setHours(0,0,0,0);
-  // Holidays: alert 2 business days early so user has time to act.
-  // Monday ex-divs: prevBizDay() already skips the weekend and lands on Friday —
-  // the correct last trading day to buy. No double-step needed.
-  if(isMarketHoliday(ex)){return prevBizDay(prevBizDay(ex));}
+  const ex=parseYMD(exDateStr);
+  // Rule: alert the business day BEFORE the last trading day you can buy.
+  //  - Normal ex-div: last buy day is the day before → alert that day ("buy today").
+  //  - Monday ex-div: last buy day is Friday → alert THURSDAY so you can buy Friday.
+  //  - Holiday ex-div: alert 2 business days early.
+  if(ex.getDay()===1||isMarketHoliday(ex)){return prevBizDay(prevBizDay(ex));}
   return prevBizDay(ex);
+}
+function lastBuyDayLabel(exDateStr){
+  const d=prevBizDay(parseYMD(exDateStr));
+  return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+' '+fmtDate(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
 }
 
 function shouldAlertToday(exDateStr){
@@ -961,13 +970,13 @@ function checkNotifications(){
     if(notifiedKeys.includes(key)) return;
     if(shouldAlertToday(s.exDividendDate)){
       const d=daysTo(s.exDividendDate);
-      const exDate=new Date(s.exDividendDate);
+      const exDate=parseYMD(s.exDividendDate);
       const isMonday=exDate.getDay()===1;
       const isHol=isMarketHoliday(exDate);
       const msg=isMonday
-        ?`${s.ticker} ex-div Monday ${fmtDate(s.exDividendDate)} — buy tomorrow (Friday) to capture the dividend`
+        ?`${s.ticker} ex-div Monday ${fmtDate(s.exDividendDate)} — buy ${lastBuyDayLabel(s.exDividendDate)} to capture the dividend`
         :isHol
-        ?`${s.ticker} ex-div falls on a market holiday (${fmtDate(s.exDividendDate)}) — buy tomorrow, last trading day before`
+        ?`${s.ticker} ex-div falls on a market holiday (${fmtDate(s.exDividendDate)}) — buy by ${lastBuyDayLabel(s.exDividendDate)}, last trading day before`
         :`${s.ticker} ex-div TOMORROW (${fmtDate(s.exDividendDate)}) — buy today to capture the dividend`;
       toAlert.push({ticker:s.ticker,msg,key});
     }

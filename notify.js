@@ -109,12 +109,20 @@ function prevBizDay(d) {
 function alertDateFor(exDateStr) {
   if (!exDateStr) return null;
   const ex = new Date(exDateStr + 'T00:00:00');
-  // Holidays: alert 2 business days early so the user has time to act.
-  // Monday ex-divs: prevBizDay() already skips the weekend and lands on Friday —
-  // the correct last trading day. No double-step needed.
-  if (isMarketHoliday(ex)) return prevBizDay(prevBizDay(ex));
+  // Rule: alert the business day BEFORE the last trading day you can buy.
+  //  - Normal ex-div: last buy day is the day before → alert that day ("buy today").
+  //  - Monday ex-div: last buy day is Friday → alert THURSDAY so you can buy Friday.
+  //  - Holiday ex-div: alert 2 business days early.
+  if (ex.getDay() === 1 || isMarketHoliday(ex)) return prevBizDay(prevBizDay(ex));
   return prevBizDay(ex);
 }
+
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function lastBuyDayLabel(ex) {
+  const d = prevBizDay(ex);
+  return DAYS[d.getDay()] + ' ' + MONTHS_SHORT[d.getMonth()] + ' ' + d.getDate();
+}
+const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function today0() {
   const d = new Date(); d.setHours(0,0,0,0); return d;
@@ -141,9 +149,9 @@ entries.forEach(t => {
   const dateStr  = MONTHS[ex.getMonth()] + ' ' + ex.getDate();
 
   const msg = isMonday
-    ? `${t.ticker} ex-div Mon ${dateStr} — buy TODAY (Friday) to capture the dividend`
+    ? `${t.ticker} ex-div Mon ${dateStr} — buy ${lastBuyDayLabel(ex)} to capture the dividend`
     : isHol
-    ? `${t.ticker} ex-div ${dateStr} falls on a holiday — buy TODAY, last trading day`
+    ? `${t.ticker} ex-div ${dateStr} falls on a holiday — buy by ${lastBuyDayLabel(ex)}, last trading day`
     : `${t.ticker} ex-div TOMORROW ${dateStr} — buy today to capture the dividend`;
 
   alerts.push({ ticker: t.ticker, msg });
