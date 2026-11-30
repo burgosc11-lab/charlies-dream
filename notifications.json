@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-30T20:04:37.110613",
+  "generated_at": "2026-11-30T20:05:58.068888",
   "counts": {
     "MATCH": 0,
     "AUTO_ADD": 0,
-    "SCRAPED_AHEAD": 23,
+    "SCRAPED_AHEAD": 21,
     "APP_AHEAD": 0,
-    "APP_NA": 19,
+    "APP_NA": 21,
     "NO_DATA": 0
   },
   "scraped_ahead": [
@@ -16,7 +16,6 @@
     "CION",
     "CSWC",
     "DOC",
-    "EARN",
     "ECC",
     "EIC",
     "GAIN",
@@ -28,7 +27,6 @@
     "MAIN",
     "PECO",
     "SAR",
-    "SCM",
     "SPMC",
     "TRIN",
     "TYG"
