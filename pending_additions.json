@@ -1,47 +1,4 @@
 {
-  "generated_at": "2026-12-01T21:04:27.545967",
-  "additions": [
-    {
-      "id": "div_20261104",
-      "ticker": "DIV",
-      "new_ex_date": "2026-11-04",
-      "scraped_amount": 0.106,
-      "source_url": "https://stockanalysis.com/etf/div/dividend/",
-      "source_official": false,
-      "tv_status": "MATCH",
-      "tv_symbol": "AMEX:DIV",
-      "tv_ex_date": "2026-11-04",
-      "tv_amount": null,
-      "detected_at": "2026-12-01T21:04:27.350874",
-      "auto_apply": false
-    },
-    {
-      "id": "hshp_20261123",
-      "ticker": "HSHP",
-      "new_ex_date": "2026-11-23",
-      "scraped_amount": 0.2,
-      "source_url": "https://stockanalysis.com/stocks/hshp/dividend/",
-      "source_official": false,
-      "tv_status": "MATCH",
-      "tv_symbol": "NYSE:HSHP",
-      "tv_ex_date": "2026-11-23",
-      "tv_amount": null,
-      "detected_at": "2026-12-01T21:04:27.350964",
-      "auto_apply": false
-    },
-    {
-      "id": "jepq_20261102",
-      "ticker": "JEPQ",
-      "new_ex_date": "2026-11-02",
-      "scraped_amount": 0.53922,
-      "source_url": "https://stockanalysis.com/etf/jepq/dividend/",
-      "source_official": false,
-      "tv_status": "UNVERIFIED",
-      "tv_symbol": "NASDAQ:JEPQ",
-      "tv_ex_date": "2026-12-01",
-      "tv_amount": null,
-      "detected_at": "2026-12-01T21:04:27.351029",
-      "auto_apply": false
-    }
-  ]
+  "generated_at": "2026-12-01T21:15:38.939397",
+  "additions": []
 }
