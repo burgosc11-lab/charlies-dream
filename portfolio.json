@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-01T20:42:59.164Z",
+  "_syncedAt": "2026-12-01T20:43:06.085Z",
   "stocks": [
     {
       "ticker": "JEPQ",
@@ -277,20 +277,6 @@
       "manualDate": false,
       "manualDivShare": false,
       "tier": "B"
-    },
-    {
-      "ticker": "SCM",
-      "price": 6.3,
-      "dividendYieldPct": 15.69,
-      "dividendPerShare": 0.083,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-30",
-      "id": 147,
-      "shares": 22.198856,
-      "avgCost": 9.21,
-      "manualDate": false,
-      "manualDivShare": false,
-      "tier": "S"
     },
     {
       "ticker": "APLE",
@@ -583,6 +569,20 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "A"
+    },
+    {
+      "ticker": "SCM",
+      "price": 6.3,
+      "dividendYieldPct": 15.69,
+      "dividendPerShare": 0.083,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-31",
+      "id": 179,
+      "shares": 22.198856,
+      "avgCost": 9.21,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "S"
     }
   ]
 }
