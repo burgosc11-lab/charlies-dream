@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-01T20:59:30.419Z",
+  "_syncedAt": "2026-12-01T21:04:58.000Z",
   "stocks": [
     {
       "ticker": "JEPQ",
@@ -7,7 +7,7 @@
       "dividendYieldPct": 11.96,
       "dividendPerShare": 0.59095,
       "paymentFrequency": "monthly",
-      "exDividendDate": "2026-06-01",
+      "exDividendDate": "2026-11-02",
       "id": 29,
       "shares": 1.392248,
       "avgCost": 59.92,
@@ -62,7 +62,7 @@
       "dividendYieldPct": 6.51,
       "dividendPerShare": 0.106,
       "paymentFrequency": "monthly",
-      "exDividendDate": "2026-07-06",
+      "exDividendDate": "2026-11-04",
       "id": 126,
       "shares": 4.286944,
       "avgCost": 19.08,
@@ -230,11 +230,11 @@
       "dividendYieldPct": 4.48,
       "dividendPerShare": 0.025,
       "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-16",
+      "exDividendDate": "2026-12-16",
       "id": 158,
       "shares": 12.018976,
       "avgCost": 6.74,
-      "manualDate": false,
+      "manualDate": true,
       "manualDivShare": false,
       "tier": "B"
     },
