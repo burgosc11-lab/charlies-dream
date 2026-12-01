@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-01T21:04:58.000Z",
+  "_syncedAt": "2026-12-01T21:13:03.683Z",
   "stocks": [
     {
       "ticker": "JEPQ",
@@ -97,20 +97,6 @@
       "manualDate": false,
       "manualDivShare": false,
       "tier": "A"
-    },
-    {
-      "ticker": "HSHP",
-      "price": 15.96,
-      "dividendYieldPct": 12.4,
-      "dividendPerShare": 0.2,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-20",
-      "id": 132,
-      "shares": 5.508441,
-      "avgCost": 15.59,
-      "manualDate": false,
-      "manualDivShare": false,
-      "tier": "D"
     },
     {
       "ticker": "O",
@@ -583,6 +569,20 @@
       "avgCost": 10.98,
       "manualDate": true,
       "manualDivShare": false
+    },
+    {
+      "ticker": "HSHP",
+      "price": 15.96,
+      "dividendYieldPct": 12.4,
+      "dividendPerShare": 0.2,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-11-23",
+      "id": 194,
+      "shares": 5.508441,
+      "avgCost": 15.59,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "D"
     }
   ]
 }
