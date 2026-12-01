@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-01T21:19:00.621Z",
+  "_syncedAt": "2026-12-01T21:20:04.790Z",
   "stocks": [
     {
       "ticker": "JEPQ",
@@ -561,7 +561,7 @@
       "ticker": "SPMC",
       "price": 6.65,
       "dividendYieldPct": 22.58,
-      "dividendPerShare": 0.2,
+      "dividendPerShare": 0.13,
       "paymentFrequency": "monthly",
       "exDividendDate": "2026-12-15",
       "id": 191,
