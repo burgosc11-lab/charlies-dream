@@ -692,7 +692,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v37';
+const APP_VERSION='v38';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -844,6 +844,7 @@ function setupGhSync(){
     try{localStorage.setItem(SK,JSON.stringify(stocks));}catch(e){}
     localStorage.setItem(SK+'_ghat',remoteAt);
     renderAll();
+    if(window.autoApplyVerified&&window.autoApplyVerified()){setSyncStatus('ok');return;}
   }else if(stocks&&stocks.length&&localAt>'0'){
     const code=await ghPushPortfolio(stocks);setSyncStatus(code);return;
   }
@@ -1597,6 +1598,35 @@ async function subscribePush(){
   const APK  = 'charlies_dream_applied_v1';
   let pending = [];
 
+  // Dates you dismissed (kept separately so a dismissal is never undone)
+  const DSK = 'charlies_dream_dismissed_v1';
+  function dismissedIds(){ try{ return JSON.parse(localStorage.getItem(DSK)||'[]'); }catch(e){ return []; } }
+
+  // Rule: dates the scraper confirmed against TradingView (MATCH, same date)
+  // are applied automatically. Decided from the portfolio itself, not from a
+  // "done" list, so a GitHub sync that brings back older data can't undo it —
+  // it simply gets applied again. Runs after loading pending dates AND after
+  // every GitHub pull.
+  function autoApplyVerified(){
+    if(!pending.length) return 0;
+    const dis = dismissedIds();
+    const todo = pending.filter(a =>
+      a.tv_status === 'MATCH' && a.tv_ex_date === a.new_ex_date && !dis.includes(a.id) &&
+      stocks.some(s => s.ticker === a.ticker) &&
+      !stocks.some(s => s.ticker === a.ticker && s.exDividendDate === a.new_ex_date)
+    );
+    if(!todo.length) return 0;
+    todo.forEach(applyEntry);
+    const applied = JSON.parse(localStorage.getItem(APK)||'[]');
+    todo.forEach(a => { if(!applied.includes(a.id)) applied.push(a.id); });
+    localStorage.setItem(APK, JSON.stringify(applied));
+    save(stocks);
+    try{ renderAll(); }catch(e){}
+    console.log('Auto-applied TradingView-verified ex-dates:', todo.map(a=>a.ticker+' '+a.new_ex_date).join(', '));
+    return todo.length;
+  }
+  window.autoApplyVerified = autoApplyVerified;
+
   async function checkPending(){
     try{
       const r = await fetch(PURL + '?t=' + Date.now());
@@ -1605,20 +1635,7 @@ async function subscribePush(){
       pending = (d.additions || []).filter(a => a && a.id && a.new_ex_date);
       const applied = JSON.parse(localStorage.getItem(APK)||'[]');
 
-      // Rule: dates the scraper confirmed against TradingView (MATCH, same
-      // date) are applied automatically. MISMATCH / UNVERIFIED dates still wait
-      // for you to open the TradingView link and approve (see openImportModal).
-      // A date you dismissed is never re-applied.
-      const autoOk = pending.filter(a =>
-        !applied.includes(a.id) && a.tv_status === 'MATCH' && a.tv_ex_date === a.new_ex_date
-      );
-      if(autoOk.length){
-        autoOk.forEach(a => { applyEntry(a); applied.push(a.id); });
-        localStorage.setItem(APK, JSON.stringify(applied));
-        save(stocks);
-        try{ renderAll(); }catch(e){}
-        console.log('Auto-applied TradingView-verified ex-dates:', autoOk.map(a=>a.ticker+' '+a.new_ex_date).join(', '));
-      }
+      autoApplyVerified();
 
       // Silently mark as applied any entry whose date is already in stocks
       // (covers the case where the user manually edited the date instead of using the import button)
@@ -1742,7 +1759,8 @@ async function subscribePush(){
   };
 
   window.dismissPending = function(id){
-    // Marks the date as handled without adding it.
+    // Marks the date as handled without adding it, permanently.
+    const d = dismissedIds(); if(!d.includes(id)){ d.push(id); localStorage.setItem(DSK, JSON.stringify(d)); }
     finish([id]);
   };
 

@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'the-list-v40';
+const CACHE = 'the-list-v41';
 
 self.addEventListener('install', e => {
   // cache:'reload' bypasses the browser's HTTP cache so a new version never
