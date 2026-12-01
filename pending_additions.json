@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T04:00:32.727296",
+  "generated_at": "2026-12-01T14:25:24.133263",
   "additions": [
     {
       "id": "bcic_20261215",
@@ -12,7 +12,7 @@
       "tv_symbol": "NASDAQ:BCIC",
       "tv_ex_date": "2026-12-15",
       "tv_amount": 0.0900000036,
-      "detected_at": "2026-12-01T04:00:32.501834",
+      "detected_at": "2026-12-01T14:25:23.469941",
       "auto_apply": false
     },
     {
@@ -26,7 +26,7 @@
       "tv_symbol": "NYSE:CION",
       "tv_ex_date": "2026-12-11",
       "tv_amount": 0.100000001,
-      "detected_at": "2026-12-01T04:00:32.501898",
+      "detected_at": "2026-12-01T14:25:23.470035",
       "auto_apply": false
     },
     {
@@ -40,7 +40,7 @@
       "tv_symbol": "NYSE:EARN",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.0500000007,
-      "detected_at": "2026-12-01T04:00:32.501937",
+      "detected_at": "2026-12-01T14:25:23.470099",
       "auto_apply": false
     },
     {
@@ -54,7 +54,7 @@
       "tv_symbol": "NYSE:ECC",
       "tv_ex_date": "2026-12-11",
       "tv_amount": 0.0599999987,
-      "detected_at": "2026-12-01T04:00:32.501972",
+      "detected_at": "2026-12-01T14:25:23.470144",
       "auto_apply": false
     },
     {
@@ -68,7 +68,7 @@
       "tv_symbol": "NYSE:EIC",
       "tv_ex_date": "2026-12-11",
       "tv_amount": 0.109999999,
-      "detected_at": "2026-12-01T04:00:32.502004",
+      "detected_at": "2026-12-01T14:25:23.470182",
       "auto_apply": false
     },
     {
@@ -82,7 +82,7 @@
       "tv_symbol": "NYSE:MAIN",
       "tv_ex_date": "2026-12-08",
       "tv_amount": 0.264999986,
-      "detected_at": "2026-12-01T04:00:32.502034",
+      "detected_at": "2026-12-01T14:25:23.470219",
       "auto_apply": false
     },
     {
@@ -96,7 +96,7 @@
       "tv_symbol": "NYSE:SCM",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.0833000019,
-      "detected_at": "2026-12-01T04:00:32.502065",
+      "detected_at": "2026-12-01T14:25:23.470253",
       "auto_apply": false
     },
     {
@@ -110,7 +110,7 @@
       "tv_symbol": "NYSE:SPMC",
       "tv_ex_date": "2026-12-15",
       "tv_amount": 0.129999995,
-      "detected_at": "2026-12-01T04:00:32.502095",
+      "detected_at": "2026-12-01T14:25:23.470286",
       "auto_apply": false
     }
   ]
