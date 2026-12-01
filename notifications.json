@@ -1,22 +1,17 @@
 {
-  "generated_at": "2026-12-01T14:25:25.351214",
+  "generated_at": "2026-12-01T21:04:28.714624",
   "counts": {
-    "MATCH": 15,
+    "MATCH": 23,
     "AUTO_ADD": 0,
-    "SCRAPED_AHEAD": 8,
+    "SCRAPED_AHEAD": 3,
     "APP_AHEAD": 0,
-    "APP_NA": 19,
+    "APP_NA": 16,
     "NO_DATA": 0
   },
   "scraped_ahead": [
-    "BCIC",
-    "CION",
-    "EARN",
-    "ECC",
-    "EIC",
-    "MAIN",
-    "SCM",
-    "SPMC"
+    "DIV",
+    "HSHP",
+    "JEPQ"
   ],
   "auto_add": []
 }
