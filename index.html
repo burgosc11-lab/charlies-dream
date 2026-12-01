@@ -692,7 +692,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v36';
+const APP_VERSION='v37';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -1605,8 +1605,20 @@ async function subscribePush(){
       pending = (d.additions || []).filter(a => a && a.id && a.new_ex_date);
       const applied = JSON.parse(localStorage.getItem(APK)||'[]');
 
-      // Rule: no date is applied silently. Every new ex-date must be checked
-      // against its TradingView link and approved by hand (see openImportModal).
+      // Rule: dates the scraper confirmed against TradingView (MATCH, same
+      // date) are applied automatically. MISMATCH / UNVERIFIED dates still wait
+      // for you to open the TradingView link and approve (see openImportModal).
+      // A date you dismissed is never re-applied.
+      const autoOk = pending.filter(a =>
+        !applied.includes(a.id) && a.tv_status === 'MATCH' && a.tv_ex_date === a.new_ex_date
+      );
+      if(autoOk.length){
+        autoOk.forEach(a => { applyEntry(a); applied.push(a.id); });
+        localStorage.setItem(APK, JSON.stringify(applied));
+        save(stocks);
+        try{ renderAll(); }catch(e){}
+        console.log('Auto-applied TradingView-verified ex-dates:', autoOk.map(a=>a.ticker+' '+a.new_ex_date).join(', '));
+      }
 
       // Silently mark as applied any entry whose date is already in stocks
       // (covers the case where the user manually edited the date instead of using the import button)
