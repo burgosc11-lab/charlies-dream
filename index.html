@@ -288,6 +288,7 @@ tbody tr:hover .row-del{opacity:1}
 .ie-tv{font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;letter-spacing:.03em;white-space:nowrap}
 .ie-tv.match{background:#e8f5ee;color:var(--green);border:1px solid #a8d8bb}
 .ie-tv.mismatch{background:#fde8e8;color:var(--red);border:1px solid #e0a8a8}
+.ie-tv.exempt{background:var(--surface,#eee);color:var(--t2,#666);border:1px dashed var(--border,#ccc)}
 .ie-tv.unverified{background:var(--surface,#eee);color:var(--muted,#888);border:1px solid var(--border,#ccc)}
 .ie-official{font-size:10px;color:var(--green);font-weight:600;margin-left:4px}
 .ie-warn{font-size:11px;color:var(--red);margin-top:6px}
@@ -692,7 +693,7 @@ let _ghSha=null,_ghSyncTimer=null,_ghRetry=0,_ghPushing=false;
 
 function getGhToken(){return localStorage.getItem(GH_TK_KEY)||'';}
 
-const APP_VERSION='v38';
+const APP_VERSION='v39';
 (function(){const el=document.getElementById('app-version');if(el)el.textContent='v'+APP_VERSION.replace(/^v/,'');})();
 
 function setSyncStatus(state){
@@ -1602,6 +1603,10 @@ async function subscribePush(){
   const DSK = 'charlies_dream_dismissed_v1';
   function dismissedIds(){ try{ return JSON.parse(localStorage.getItem(DSK)||'[]'); }catch(e){ return []; } }
 
+  // Tickers excluded from TradingView verification (not on TradingView):
+  // the ETFs in ETF_URL, plus anything the scraper marks EXEMPT.
+  function isExempt(a){ return a.tv_status === 'EXEMPT' || (typeof ETF_URL!=='undefined' && !!ETF_URL[a.ticker]); }
+
   // Rule: dates the scraper confirmed against TradingView (MATCH, same date)
   // are applied automatically. Decided from the portfolio itself, not from a
   // "done" list, so a GitHub sync that brings back older data can't undo it —
@@ -1611,7 +1616,7 @@ async function subscribePush(){
     if(!pending.length) return 0;
     const dis = dismissedIds();
     const todo = pending.filter(a =>
-      a.tv_status === 'MATCH' && a.tv_ex_date === a.new_ex_date && !dis.includes(a.id) &&
+      (isExempt(a) || (a.tv_status === 'MATCH' && a.tv_ex_date === a.new_ex_date)) && !dis.includes(a.id) &&
       stocks.some(s => s.ticker === a.ticker) &&
       !stocks.some(s => s.ticker === a.ticker && s.exDividendDate === a.new_ex_date)
     );
@@ -1667,13 +1672,15 @@ async function subscribePush(){
   const TVK = 'charlies_dream_tv_opened_v1';
   function tvOpened(){ try{ return JSON.parse(localStorage.getItem(TVK)||'[]'); }catch(e){ return []; } }
   function tvVerifyUrl(a){
+    if(isExempt(a) && ETF_URL[a.ticker]) return ETF_URL[a.ticker];
     const sym = a.tv_symbol ? a.tv_symbol.replace(':','-') : (TV_SYM[a.ticker]||a.ticker);
     return 'https://www.tradingview.com/symbols/'+sym+'/financials-dividends/';
   }
-  const TV_LABEL = {MATCH:'✓ TradingView match', MISMATCH:'✗ TradingView mismatch', UNVERIFIED:'? Not on TradingView'};
+  const TV_LABEL = {MATCH:'✓ TradingView match', MISMATCH:'✗ TradingView mismatch', UNVERIFIED:'? Not on TradingView', EXEMPT:'Exempt · stockanalysis'};
 
   function entryHtml(a, done, opened){
-    const st = a.tv_status || 'UNVERIFIED';
+    const st = isExempt(a) ? 'EXEMPT' : (a.tv_status || 'UNVERIFIED');
+    if(st==='EXEMPT') opened = true;   // no TradingView link to open
     const amt = (a.scraped_amount && a.scraped_amount!=='N/A') ? ' · $'+a.scraped_amount : '';
     const src = '<a href="'+a.source_url+'" target="_blank" style="color:inherit;opacity:.7">source ↗</a>'+
                 (a.source_official ? '<span class="ie-official">official IR</span>' : '');
@@ -1750,8 +1757,8 @@ async function subscribePush(){
   }
 
   window.approvePending = function(id){
-    if(!tvOpened().includes(id)){ alert('Open the TradingView link for this ticker first.'); return; }
     const a = pending.find(p=>p.id===id); if(!a) return;
+    if(!isExempt(a) && !tvOpened().includes(id)){ alert('Open the TradingView link for this ticker first.'); return; }
     if(a.tv_status==='MISMATCH' &&
        !confirm(a.ticker+': scraper says '+a.new_ex_date+' but TradingView shows '+(a.tv_ex_date||'a different date')+'.\n\nApprove '+a.new_ex_date+' anyway?')) return;
     applyEntry(a);
