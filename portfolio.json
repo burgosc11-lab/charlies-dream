@@ -1,20 +1,6 @@
 {
-  "_syncedAt": "2026-12-02T06:11:05.439Z",
+  "_syncedAt": "2026-12-02T18:54:18.872Z",
   "stocks": [
-    {
-      "ticker": "JEPQ",
-      "price": 54.615,
-      "dividendYieldPct": 11.96,
-      "dividendPerShare": 0.59095,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-02",
-      "id": 29,
-      "shares": 1.392248,
-      "avgCost": 59.92,
-      "manualDate": true,
-      "manualDivShare": true,
-      "tier": "B"
-    },
     {
       "ticker": "BMA",
       "price": 54.615,
@@ -192,20 +178,6 @@
       "id": 149,
       "shares": 64.480143,
       "avgCost": 14.41,
-      "manualDate": false,
-      "manualDivShare": false,
-      "tier": "B"
-    },
-    {
-      "ticker": "DSL",
-      "price": 9.605,
-      "dividendYieldPct": 13.75,
-      "dividendPerShare": 0.11,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-18",
-      "id": 157,
-      "shares": 7.780076,
-      "avgCost": 10.86,
       "manualDate": false,
       "manualDivShare": false,
       "tier": "B"
@@ -583,6 +555,34 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "D"
+    },
+    {
+      "ticker": "DSL",
+      "price": 9.605,
+      "dividendYieldPct": 13.75,
+      "dividendPerShare": 0.11,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-16",
+      "id": 195,
+      "shares": 7.780076,
+      "avgCost": 10.86,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "B"
+    },
+    {
+      "ticker": "JEPQ",
+      "price": 54.615,
+      "dividendYieldPct": 11.96,
+      "dividendPerShare": 0.59095,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-01",
+      "id": 196,
+      "shares": 1.392248,
+      "avgCost": 59.92,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "B"
     }
   ]
 }
