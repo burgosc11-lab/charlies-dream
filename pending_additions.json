@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T11:54:19.117296",
+  "generated_at": "2026-12-02T14:25:23.460303",
   "additions": [
     {
       "id": "dsl_20261216",
@@ -12,7 +12,21 @@
       "tv_symbol": "NYSE:DSL",
       "tv_ex_date": "2026-12-16",
       "tv_amount": 0.109999999,
-      "detected_at": "2026-12-02T11:54:18.867500",
+      "detected_at": "2026-12-02T14:25:23.223834",
+      "auto_apply": false
+    },
+    {
+      "id": "jepq_20261201",
+      "ticker": "JEPQ",
+      "new_ex_date": "2026-12-01",
+      "scraped_amount": 0.64041,
+      "source_url": "https://stockanalysis.com/etf/jepq/dividend/",
+      "source_official": false,
+      "tv_status": "EXEMPT",
+      "tv_symbol": null,
+      "tv_ex_date": null,
+      "tv_amount": null,
+      "detected_at": "2026-12-02T14:25:23.223930",
       "auto_apply": false
     }
   ]
