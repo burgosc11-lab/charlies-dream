@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:25:29.149420",
+  "generated_at": "2026-12-03T15:58:14.898209",
   "additions": [
     {
       "id": "sma_20261231",
@@ -12,7 +12,7 @@
       "tv_symbol": "NYSE:SMA",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.135890007,
-      "detected_at": "2026-12-03T14:25:28.873549",
+      "detected_at": "2026-12-03T15:58:14.564579",
       "auto_apply": false
     }
   ]
