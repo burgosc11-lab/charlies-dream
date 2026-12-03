@@ -1,32 +1,18 @@
 {
-  "generated_at": "2026-12-02T14:25:23.460303",
+  "generated_at": "2026-12-03T14:25:29.149420",
   "additions": [
     {
-      "id": "dsl_20261216",
-      "ticker": "DSL",
-      "new_ex_date": "2026-12-16",
-      "scraped_amount": 0.11,
-      "source_url": "https://stockanalysis.com/stocks/dsl/dividend/",
+      "id": "sma_20261231",
+      "ticker": "SMA",
+      "new_ex_date": "2026-12-31",
+      "scraped_amount": 0.13589,
+      "source_url": "https://stockanalysis.com/stocks/sma/dividend/",
       "source_official": false,
       "tv_status": "MATCH",
-      "tv_symbol": "NYSE:DSL",
-      "tv_ex_date": "2026-12-16",
-      "tv_amount": 0.109999999,
-      "detected_at": "2026-12-02T14:25:23.223834",
-      "auto_apply": false
-    },
-    {
-      "id": "jepq_20261201",
-      "ticker": "JEPQ",
-      "new_ex_date": "2026-12-01",
-      "scraped_amount": 0.64041,
-      "source_url": "https://stockanalysis.com/etf/jepq/dividend/",
-      "source_official": false,
-      "tv_status": "EXEMPT",
-      "tv_symbol": null,
-      "tv_ex_date": null,
-      "tv_amount": null,
-      "detected_at": "2026-12-02T14:25:23.223930",
+      "tv_symbol": "NYSE:SMA",
+      "tv_ex_date": "2026-12-31",
+      "tv_amount": 0.135890007,
+      "detected_at": "2026-12-03T14:25:28.873549",
       "auto_apply": false
     }
   ]
