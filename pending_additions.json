@@ -1,18 +1,46 @@
 {
-  "generated_at": "2026-12-03T15:58:14.898209",
+  "generated_at": "2026-12-04T14:25:25.160267",
   "additions": [
     {
-      "id": "sma_20261231",
-      "ticker": "SMA",
-      "new_ex_date": "2026-12-31",
-      "scraped_amount": 0.13589,
-      "source_url": "https://stockanalysis.com/stocks/sma/dividend/",
+      "id": "div_20261203",
+      "ticker": "DIV",
+      "new_ex_date": "2026-12-03",
+      "scraped_amount": 0.11,
+      "source_url": "https://stockanalysis.com/etf/div/dividend/",
+      "source_official": false,
+      "tv_status": "EXEMPT",
+      "tv_symbol": null,
+      "tv_ex_date": null,
+      "tv_amount": null,
+      "detected_at": "2026-12-04T14:25:24.837261",
+      "auto_apply": false
+    },
+    {
+      "id": "pflt_20261215",
+      "ticker": "PFLT",
+      "new_ex_date": "2026-12-15",
+      "scraped_amount": 0.0017,
+      "source_url": "https://stockanalysis.com/stocks/pflt/dividend/",
       "source_official": false,
       "tv_status": "MATCH",
-      "tv_symbol": "NYSE:SMA",
-      "tv_ex_date": "2026-12-31",
-      "tv_amount": 0.135890007,
-      "detected_at": "2026-12-03T15:58:14.564579",
+      "tv_symbol": "NYSE:PFLT",
+      "tv_ex_date": "2026-12-15",
+      "tv_amount": 0.0816999972,
+      "detected_at": "2026-12-04T14:25:24.837348",
+      "auto_apply": false
+    },
+    {
+      "id": "pnnt_20261215",
+      "ticker": "PNNT",
+      "new_ex_date": "2026-12-15",
+      "scraped_amount": 0.04,
+      "source_url": "https://stockanalysis.com/stocks/pnnt/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:PNNT",
+      "tv_ex_date": "2026-12-15",
+      "tv_amount": 0.0799999982,
+      "detected_at": "2026-12-04T14:25:24.837413",
       "auto_apply": false
     }
   ]
