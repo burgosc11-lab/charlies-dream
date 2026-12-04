@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-04T08:44:00.101Z",
+  "_syncedAt": "2026-12-04T18:31:16.426Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -40,34 +40,6 @@
       "avgCost": 21.98,
       "manualDate": false,
       "manualDivShare": true,
-      "tier": "A"
-    },
-    {
-      "ticker": "DIV",
-      "price": 18.68,
-      "dividendYieldPct": 6.51,
-      "dividendPerShare": 0.106,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-04",
-      "id": 126,
-      "shares": 4.286944,
-      "avgCost": 19.08,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "B"
-    },
-    {
-      "ticker": "PNNT",
-      "price": 3.035,
-      "dividendYieldPct": 32.54,
-      "dividendPerShare": 0.08,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-13",
-      "id": 128,
-      "shares": 21.301029,
-      "avgCost": 4.13,
-      "manualDate": false,
-      "manualDivShare": false,
       "tier": "A"
     },
     {
@@ -195,20 +167,6 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "B"
-    },
-    {
-      "ticker": "PFLT",
-      "price": 6.525,
-      "dividendYieldPct": 15.19,
-      "dividendPerShare": 0.083,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-13",
-      "id": 160,
-      "shares": 15.803785,
-      "avgCost": 8.44,
-      "manualDate": false,
-      "manualDivShare": false,
-      "tier": "S"
     },
     {
       "ticker": "ARR",
@@ -583,6 +541,48 @@
       "avgCost": 29.59,
       "manualDate": true,
       "manualDivShare": false
+    },
+    {
+      "ticker": "DIV",
+      "price": 18.68,
+      "dividendYieldPct": 6.51,
+      "dividendPerShare": 0.106,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-03",
+      "id": 198,
+      "shares": 4.286944,
+      "avgCost": 19.08,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "B"
+    },
+    {
+      "ticker": "PFLT",
+      "price": 6.525,
+      "dividendYieldPct": 15.19,
+      "dividendPerShare": 0.083,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-15",
+      "id": 199,
+      "shares": 15.803785,
+      "avgCost": 8.44,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "S"
+    },
+    {
+      "ticker": "PNNT",
+      "price": 3.035,
+      "dividendYieldPct": 32.54,
+      "dividendPerShare": 0.08,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-15",
+      "id": 200,
+      "shares": 21.301029,
+      "avgCost": 4.13,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "A"
     }
   ]
 }
