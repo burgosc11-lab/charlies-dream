@@ -1,17 +1,13 @@
 {
-  "generated_at": "2026-12-04T14:25:26.388596",
+  "generated_at": "2026-12-04T21:32:18.146372",
   "counts": {
-    "MATCH": 24,
+    "MATCH": 26,
     "AUTO_ADD": 0,
-    "SCRAPED_AHEAD": 3,
+    "SCRAPED_AHEAD": 0,
     "APP_AHEAD": 0,
-    "APP_NA": 15,
+    "APP_NA": 16,
     "NO_DATA": 0
   },
-  "scraped_ahead": [
-    "DIV",
-    "PFLT",
-    "PNNT"
-  ],
+  "scraped_ahead": [],
   "auto_add": []
 }
