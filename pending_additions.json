@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:25:25.528143",
+  "generated_at": "2026-12-05T21:22:28.200524",
   "additions": [
     {
       "id": "bst_20261211",
@@ -12,7 +12,7 @@
       "tv_symbol": "NYSE:BST",
       "tv_ex_date": "2026-12-11",
       "tv_amount": 0.25,
-      "detected_at": "2026-12-05T14:25:25.276484",
+      "detected_at": "2026-12-05T21:22:28.052565",
       "auto_apply": false
     }
   ]
