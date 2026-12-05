@@ -1,4 +1,19 @@
 {
-  "generated_at": "2026-12-04T21:32:16.883384",
-  "additions": []
+  "generated_at": "2026-12-05T14:25:25.528143",
+  "additions": [
+    {
+      "id": "bst_20261211",
+      "ticker": "BST",
+      "new_ex_date": "2026-12-11",
+      "scraped_amount": 0.25,
+      "source_url": "https://stockanalysis.com/stocks/bst/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:BST",
+      "tv_ex_date": "2026-12-11",
+      "tv_amount": 0.25,
+      "detected_at": "2026-12-05T14:25:25.276484",
+      "auto_apply": false
+    }
+  ]
 }
