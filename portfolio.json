@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-05T00:06:13.565Z",
+  "_syncedAt": "2026-12-06T08:24:56.198Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -181,20 +181,6 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "A"
-    },
-    {
-      "ticker": "BST",
-      "price": 44.79,
-      "dividendYieldPct": 6.98,
-      "dividendPerShare": 0.25,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-04",
-      "id": 164,
-      "shares": 1.862773,
-      "avgCost": 46.09,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "S"
     },
     {
       "ticker": "BTX",
@@ -583,6 +569,20 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "A"
+    },
+    {
+      "ticker": "BST",
+      "price": 44.79,
+      "dividendYieldPct": 6.98,
+      "dividendPerShare": 0.25,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-11",
+      "id": 201,
+      "shares": 1.862773,
+      "avgCost": 46.09,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "S"
     }
   ]
 }
