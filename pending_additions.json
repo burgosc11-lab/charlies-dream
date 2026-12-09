@@ -1,4 +1,19 @@
 {
-  "generated_at": "2026-12-08T14:25:21.218635",
-  "additions": []
+  "generated_at": "2026-12-09T00:12:21.896432",
+  "additions": [
+    {
+      "id": "main_20261218",
+      "ticker": "MAIN",
+      "new_ex_date": "2026-12-18",
+      "scraped_amount": 0.3,
+      "source_url": "https://www.mainstcapital.com/investors/dividends",
+      "source_official": true,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:MAIN",
+      "tv_ex_date": "2026-12-18",
+      "tv_amount": 0.300000012,
+      "detected_at": "2026-12-09T00:12:21.557405",
+      "auto_apply": false
+    }
+  ]
 }
