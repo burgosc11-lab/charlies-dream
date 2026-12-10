@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:22:40.772487",
+  "generated_at": "2026-12-10T14:25:30.202357",
   "additions": [
     {
       "id": "efc_20261231",
@@ -12,7 +12,7 @@
       "tv_symbol": "NYSE:EFC",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.129999995,
-      "detected_at": "2026-12-10T04:22:40.617054",
+      "detected_at": "2026-12-10T14:25:29.831915",
       "auto_apply": false
     },
     {
@@ -26,7 +26,21 @@
       "tv_symbol": "NYSE:MAIN",
       "tv_ex_date": "2026-12-18",
       "tv_amount": 0.300000012,
-      "detected_at": "2026-12-10T04:22:40.617111",
+      "detected_at": "2026-12-10T14:25:29.831971",
+      "auto_apply": false
+    },
+    {
+      "id": "o_20261231",
+      "ticker": "O",
+      "new_ex_date": "2026-12-31",
+      "scraped_amount": 0.2745,
+      "source_url": "https://stockanalysis.com/stocks/o/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:O",
+      "tv_ex_date": "2026-12-31",
+      "tv_amount": 0.274500012,
+      "detected_at": "2026-12-10T14:25:29.832008",
       "auto_apply": false
     }
   ]
