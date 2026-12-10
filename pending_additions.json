@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T14:25:30.252183",
+  "generated_at": "2026-12-10T04:22:40.772487",
   "additions": [
     {
       "id": "efc_20261231",
@@ -12,7 +12,7 @@
       "tv_symbol": "NYSE:EFC",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.129999995,
-      "detected_at": "2026-12-09T14:25:29.977784",
+      "detected_at": "2026-12-10T04:22:40.617054",
       "auto_apply": false
     },
     {
@@ -26,7 +26,7 @@
       "tv_symbol": "NYSE:MAIN",
       "tv_ex_date": "2026-12-18",
       "tv_amount": 0.300000012,
-      "detected_at": "2026-12-09T14:25:29.977844",
+      "detected_at": "2026-12-10T04:22:40.617111",
       "auto_apply": false
     }
   ]
