@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-12T06:38:51.782005",
+  "generated_at": "2026-12-12T14:25:24.167732",
   "additions": [
+    {
+      "id": "adc_20261231",
+      "ticker": "ADC",
+      "new_ex_date": "2026-12-31",
+      "scraped_amount": 0.271,
+      "source_url": "https://stockanalysis.com/stocks/adc/dividend/",
+      "source_official": false,
+      "tv_status": "UNVERIFIED",
+      "tv_symbol": "NYSE:ADC",
+      "tv_ex_date": "2026-11-30",
+      "tv_amount": null,
+      "detected_at": "2026-12-12T14:25:23.867128",
+      "auto_apply": false
+    },
     {
       "id": "agnc_20261231",
       "ticker": "AGNC",
@@ -12,7 +26,7 @@
       "tv_symbol": "NASDAQ:AGNC",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.119999997,
-      "detected_at": "2026-12-12T06:38:51.587723",
+      "detected_at": "2026-12-12T14:25:23.867212",
       "auto_apply": false
     },
     {
@@ -26,7 +40,7 @@
       "tv_symbol": "NYSE:BST",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.25,
-      "detected_at": "2026-12-12T06:38:51.587781",
+      "detected_at": "2026-12-12T14:25:23.867276",
       "auto_apply": false
     },
     {
@@ -40,7 +54,7 @@
       "tv_symbol": "NYSE:BTX",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.0524999984,
-      "detected_at": "2026-12-12T06:38:51.587820",
+      "detected_at": "2026-12-12T14:25:23.867337",
       "auto_apply": false
     },
     {
@@ -54,7 +68,21 @@
       "tv_symbol": "NYSE:CION",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.0799999982,
-      "detected_at": "2026-12-12T06:38:51.587853",
+      "detected_at": "2026-12-12T14:25:23.867393",
+      "auto_apply": false
+    },
+    {
+      "id": "dx_20270104",
+      "ticker": "DX",
+      "new_ex_date": "2027-01-04",
+      "scraped_amount": 0.17,
+      "source_url": "https://stockanalysis.com/stocks/dx/dividend/",
+      "source_official": false,
+      "tv_status": "UNVERIFIED",
+      "tv_symbol": "NYSE:DX",
+      "tv_ex_date": "2026-11-23",
+      "tv_amount": null,
+      "detected_at": "2026-12-12T14:25:23.867452",
       "auto_apply": false
     },
     {
@@ -68,7 +96,7 @@
       "tv_symbol": "NYSE:ECC",
       "tv_ex_date": "2027-01-11",
       "tv_amount": 0.0599999987,
-      "detected_at": "2026-12-12T06:38:51.587885",
+      "detected_at": "2026-12-12T14:25:23.867529",
       "auto_apply": false
     },
     {
@@ -82,7 +110,21 @@
       "tv_symbol": "NYSE:EIC",
       "tv_ex_date": "2027-01-11",
       "tv_amount": 0.109999999,
-      "detected_at": "2026-12-12T06:38:51.587916",
+      "detected_at": "2026-12-12T14:25:23.867597",
+      "auto_apply": false
+    },
+    {
+      "id": "hshp_20261221",
+      "ticker": "HSHP",
+      "new_ex_date": "2026-12-21",
+      "scraped_amount": 0.2,
+      "source_url": "https://stockanalysis.com/stocks/hshp/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:HSHP",
+      "tv_ex_date": "2026-12-21",
+      "tv_amount": 0.200000003,
+      "detected_at": "2026-12-12T14:25:23.867652",
       "auto_apply": false
     }
   ]
