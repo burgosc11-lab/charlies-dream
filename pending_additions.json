@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T14:25:25.386939",
+  "generated_at": "2026-12-12T06:38:51.782005",
   "additions": [
     {
       "id": "agnc_20261231",
@@ -12,7 +12,77 @@
       "tv_symbol": "NASDAQ:AGNC",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.119999997,
-      "detected_at": "2026-12-11T14:25:25.122435",
+      "detected_at": "2026-12-12T06:38:51.587723",
+      "auto_apply": false
+    },
+    {
+      "id": "bst_20270115",
+      "ticker": "BST",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.25,
+      "source_url": "https://stockanalysis.com/stocks/bst/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:BST",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.25,
+      "detected_at": "2026-12-12T06:38:51.587781",
+      "auto_apply": false
+    },
+    {
+      "id": "btx_20270115",
+      "ticker": "BTX",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.0525,
+      "source_url": "https://stockanalysis.com/stocks/btx/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:BTX",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.0524999984,
+      "detected_at": "2026-12-12T06:38:51.587820",
+      "auto_apply": false
+    },
+    {
+      "id": "cion_20270115",
+      "ticker": "CION",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.08,
+      "source_url": "https://stockanalysis.com/stocks/cion/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:CION",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.0799999982,
+      "detected_at": "2026-12-12T06:38:51.587853",
+      "auto_apply": false
+    },
+    {
+      "id": "ecc_20270111",
+      "ticker": "ECC",
+      "new_ex_date": "2027-01-11",
+      "scraped_amount": 0.06,
+      "source_url": "https://stockanalysis.com/stocks/ecc/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:ECC",
+      "tv_ex_date": "2027-01-11",
+      "tv_amount": 0.0599999987,
+      "detected_at": "2026-12-12T06:38:51.587885",
+      "auto_apply": false
+    },
+    {
+      "id": "eic_20270111",
+      "ticker": "EIC",
+      "new_ex_date": "2027-01-11",
+      "scraped_amount": 0.11,
+      "source_url": "https://stockanalysis.com/stocks/eic/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:EIC",
+      "tv_ex_date": "2027-01-11",
+      "tv_amount": 0.109999999,
+      "detected_at": "2026-12-12T06:38:51.587916",
       "auto_apply": false
     }
   ]
