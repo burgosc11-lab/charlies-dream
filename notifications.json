@@ -1,20 +1,23 @@
 {
-  "generated_at": "2026-12-12T06:38:52.877963",
+  "generated_at": "2026-12-12T14:25:25.357819",
   "counts": {
     "MATCH": 23,
     "AUTO_ADD": 0,
-    "SCRAPED_AHEAD": 6,
+    "SCRAPED_AHEAD": 9,
     "APP_AHEAD": 0,
-    "APP_NA": 13,
+    "APP_NA": 10,
     "NO_DATA": 0
   },
   "scraped_ahead": [
+    "ADC",
     "AGNC",
     "BST",
     "BTX",
     "CION",
+    "DX",
     "ECC",
-    "EIC"
+    "EIC",
+    "HSHP"
   ],
   "auto_add": []
 }
