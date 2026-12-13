@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:18:02.307737",
+  "generated_at": "2026-12-13T14:25:21.863494",
   "additions": [
     {
       "id": "adc_20261231",
@@ -12,7 +12,7 @@
       "tv_symbol": "NYSE:ADC",
       "tv_ex_date": "2026-11-30",
       "tv_amount": null,
-      "detected_at": "2026-12-13T05:18:02.041841",
+      "detected_at": "2026-12-13T14:25:21.598588",
       "auto_apply": false
     },
     {
@@ -26,7 +26,7 @@
       "tv_symbol": "NASDAQ:AGNC",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.119999997,
-      "detected_at": "2026-12-13T05:18:02.041897",
+      "detected_at": "2026-12-13T14:25:21.598634",
       "auto_apply": false
     },
     {
@@ -40,7 +40,7 @@
       "tv_symbol": "NYSE:BST",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.25,
-      "detected_at": "2026-12-13T05:18:02.041926",
+      "detected_at": "2026-12-13T14:25:21.598661",
       "auto_apply": false
     },
     {
@@ -54,7 +54,7 @@
       "tv_symbol": "NYSE:BTX",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.0524999984,
-      "detected_at": "2026-12-13T05:18:02.041950",
+      "detected_at": "2026-12-13T14:25:21.598685",
       "auto_apply": false
     },
     {
@@ -68,7 +68,7 @@
       "tv_symbol": "NYSE:CION",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.0799999982,
-      "detected_at": "2026-12-13T05:18:02.041973",
+      "detected_at": "2026-12-13T14:25:21.598709",
       "auto_apply": false
     },
     {
@@ -82,7 +82,7 @@
       "tv_symbol": "NYSE:DX",
       "tv_ex_date": "2026-11-23",
       "tv_amount": null,
-      "detected_at": "2026-12-13T05:18:02.041996",
+      "detected_at": "2026-12-13T14:25:21.598734",
       "auto_apply": false
     },
     {
@@ -96,7 +96,7 @@
       "tv_symbol": "NYSE:ECC",
       "tv_ex_date": "2027-01-11",
       "tv_amount": 0.0599999987,
-      "detected_at": "2026-12-13T05:18:02.042019",
+      "detected_at": "2026-12-13T14:25:21.598756",
       "auto_apply": false
     },
     {
@@ -110,7 +110,7 @@
       "tv_symbol": "NYSE:EIC",
       "tv_ex_date": "2027-01-11",
       "tv_amount": 0.109999999,
-      "detected_at": "2026-12-13T05:18:02.042042",
+      "detected_at": "2026-12-13T14:25:21.598777",
       "auto_apply": false
     },
     {
@@ -124,7 +124,7 @@
       "tv_symbol": "NYSE:HSHP",
       "tv_ex_date": "2026-12-21",
       "tv_amount": 0.200000003,
-      "detected_at": "2026-12-13T05:18:02.042063",
+      "detected_at": "2026-12-13T14:25:21.598799",
       "auto_apply": false
     }
   ]
