@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-14T04:26:10.453Z",
+  "_syncedAt": "2026-12-14T04:26:16.337Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -40,20 +40,6 @@
       "avgCost": 21.98,
       "manualDate": false,
       "manualDivShare": true,
-      "tier": "A"
-    },
-    {
-      "ticker": "DX",
-      "price": 10.025,
-      "dividendYieldPct": 20,
-      "dividendPerShare": 0.17,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-23",
-      "id": 138,
-      "shares": 6.537588,
-      "avgCost": 12.97,
-      "manualDate": false,
-      "manualDivShare": false,
       "tier": "A"
     },
     {
@@ -583,6 +569,20 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "S"
+    },
+    {
+      "ticker": "DX",
+      "price": 10.025,
+      "dividendYieldPct": 20,
+      "dividendPerShare": 0.17,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-04",
+      "id": 213,
+      "shares": 6.537588,
+      "avgCost": 12.97,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "A"
     }
   ]
 }
