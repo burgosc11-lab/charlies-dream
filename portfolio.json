@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-15T06:56:41.829Z",
+  "_syncedAt": "2026-12-15T06:56:55.552Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -416,7 +416,7 @@
       "avgCost": 4.13,
       "manualDate": true,
       "manualDivShare": false,
-      "tier": "A"
+      "tier": "D"
     },
     {
       "ticker": "EFC",
