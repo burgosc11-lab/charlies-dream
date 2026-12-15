@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-15T06:56:55.552Z",
+  "_syncedAt": "2026-12-15T06:57:48.266Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -110,7 +110,7 @@
       "avgCost": 16.95,
       "manualDate": true,
       "manualDivShare": false,
-      "tier": "A"
+      "tier": "D"
     },
     {
       "ticker": "CSWC",
