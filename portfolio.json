@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-15T06:58:01.320Z",
+  "_syncedAt": "2026-12-15T06:58:14.734Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -348,7 +348,7 @@
       "avgCost": 10.86,
       "manualDate": true,
       "manualDivShare": false,
-      "tier": "B"
+      "tier": "D"
     },
     {
       "ticker": "JEPQ",
