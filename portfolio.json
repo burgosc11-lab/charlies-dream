@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-15T06:56:15.340Z",
+  "_syncedAt": "2026-12-15T06:56:41.829Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -332,7 +332,8 @@
       "shares": 8.079437,
       "avgCost": 10.98,
       "manualDate": true,
-      "manualDivShare": false
+      "manualDivShare": false,
+      "tier": "D"
     },
     {
       "ticker": "DSL",
