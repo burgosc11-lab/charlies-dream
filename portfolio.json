@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-15T06:55:36.860Z",
+  "_syncedAt": "2026-12-15T06:55:54.221Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -194,7 +194,7 @@
       "avgCost": 4.35,
       "manualDate": true,
       "manualDivShare": false,
-      "tier": "A"
+      "tier": "D"
     },
     {
       "ticker": "LAND",
