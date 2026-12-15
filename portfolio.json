@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-15T06:55:23.284Z",
+  "_syncedAt": "2026-12-15T06:55:25.392Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -13,7 +13,7 @@
       "avgCost": 87.23,
       "manualDate": false,
       "manualDivShare": true,
-      "tier": "B"
+      "tier": "D"
     },
     {
       "ticker": "XRN",
