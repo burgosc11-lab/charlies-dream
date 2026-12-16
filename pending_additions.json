@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T14:25:25.328221",
+  "generated_at": "2026-12-16T21:51:39.131179",
   "additions": [
     {
       "id": "bcic_20270115",
@@ -12,7 +12,7 @@
       "tv_symbol": "NASDAQ:BCIC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.0900000036,
-      "detected_at": "2026-12-16T14:25:25.153101",
+      "detected_at": "2026-12-16T21:51:38.788910",
       "auto_apply": false
     },
     {
@@ -26,7 +26,7 @@
       "tv_symbol": "NASDAQ:CSWC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.193399996,
-      "detected_at": "2026-12-16T14:25:25.153189",
+      "detected_at": "2026-12-16T21:51:38.788985",
       "auto_apply": false
     },
     {
@@ -40,7 +40,7 @@
       "tv_symbol": "NYSE:EPR",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.310000002,
-      "detected_at": "2026-12-16T14:25:25.153251",
+      "detected_at": "2026-12-16T21:51:38.789036",
       "auto_apply": false
     },
     {
@@ -54,7 +54,7 @@
       "tv_symbol": "NYSE:IVR",
       "tv_ex_date": "2026-12-28",
       "tv_amount": 0.119999997,
-      "detected_at": "2026-12-16T14:25:25.153313",
+      "detected_at": "2026-12-16T21:51:38.789082",
       "auto_apply": false
     },
     {
@@ -68,7 +68,7 @@
       "tv_symbol": "NASDAQ:PECO",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.115000002,
-      "detected_at": "2026-12-16T14:25:25.153372",
+      "detected_at": "2026-12-16T21:51:38.789124",
       "auto_apply": false
     },
     {
@@ -82,7 +82,7 @@
       "tv_symbol": "NYSE:SPMC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.129999995,
-      "detected_at": "2026-12-16T14:25:25.153429",
+      "detected_at": "2026-12-16T21:51:38.789166",
       "auto_apply": false
     },
     {
@@ -96,7 +96,7 @@
       "tv_symbol": "NYSE:XRN",
       "tv_ex_date": "2026-12-22",
       "tv_amount": 0.159999996,
-      "detected_at": "2026-12-16T14:25:25.153489",
+      "detected_at": "2026-12-16T21:51:38.789207",
       "auto_apply": false
     }
   ]
