@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:42:06.739753",
+  "generated_at": "2026-12-16T14:25:25.328221",
   "additions": [
     {
       "id": "bcic_20270115",
@@ -12,7 +12,7 @@
       "tv_symbol": "NASDAQ:BCIC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.0900000036,
-      "detected_at": "2026-12-16T06:42:06.529846",
+      "detected_at": "2026-12-16T14:25:25.153101",
       "auto_apply": false
     },
     {
@@ -26,7 +26,35 @@
       "tv_symbol": "NASDAQ:CSWC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.193399996,
-      "detected_at": "2026-12-16T06:42:06.529916",
+      "detected_at": "2026-12-16T14:25:25.153189",
+      "auto_apply": false
+    },
+    {
+      "id": "epr_20261231",
+      "ticker": "EPR",
+      "new_ex_date": "2026-12-31",
+      "scraped_amount": 0.31,
+      "source_url": "https://stockanalysis.com/stocks/epr/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:EPR",
+      "tv_ex_date": "2026-12-31",
+      "tv_amount": 0.310000002,
+      "detected_at": "2026-12-16T14:25:25.153251",
+      "auto_apply": false
+    },
+    {
+      "id": "ivr_20261228",
+      "ticker": "IVR",
+      "new_ex_date": "2026-12-28",
+      "scraped_amount": 0.12,
+      "source_url": "https://stockanalysis.com/stocks/ivr/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:IVR",
+      "tv_ex_date": "2026-12-28",
+      "tv_amount": 0.119999997,
+      "detected_at": "2026-12-16T14:25:25.153313",
       "auto_apply": false
     },
     {
@@ -40,7 +68,7 @@
       "tv_symbol": "NASDAQ:PECO",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.115000002,
-      "detected_at": "2026-12-16T06:42:06.529965",
+      "detected_at": "2026-12-16T14:25:25.153372",
       "auto_apply": false
     },
     {
@@ -54,7 +82,21 @@
       "tv_symbol": "NYSE:SPMC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.129999995,
-      "detected_at": "2026-12-16T06:42:06.530007",
+      "detected_at": "2026-12-16T14:25:25.153429",
+      "auto_apply": false
+    },
+    {
+      "id": "xrn_20261222",
+      "ticker": "XRN",
+      "new_ex_date": "2026-12-22",
+      "scraped_amount": 0.16,
+      "source_url": "https://stockanalysis.com/stocks/xrn/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:XRN",
+      "tv_ex_date": "2026-12-22",
+      "tv_amount": 0.159999996,
+      "detected_at": "2026-12-16T14:25:25.153489",
       "auto_apply": false
     }
   ]
