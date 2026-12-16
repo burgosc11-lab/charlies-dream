@@ -1,4 +1,61 @@
 {
-  "generated_at": "2026-12-15T14:25:21.381673",
-  "additions": []
+  "generated_at": "2026-12-16T06:42:06.739753",
+  "additions": [
+    {
+      "id": "bcic_20270115",
+      "ticker": "BCIC",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.09,
+      "source_url": "https://stockanalysis.com/stocks/bcic/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:BCIC",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.0900000036,
+      "detected_at": "2026-12-16T06:42:06.529846",
+      "auto_apply": false
+    },
+    {
+      "id": "cswc_20270115",
+      "ticker": "CSWC",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.1934,
+      "source_url": "https://stockanalysis.com/stocks/cswc/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:CSWC",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.193399996,
+      "detected_at": "2026-12-16T06:42:06.529916",
+      "auto_apply": false
+    },
+    {
+      "id": "peco_20270115",
+      "ticker": "PECO",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.115,
+      "source_url": "https://stockanalysis.com/stocks/peco/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:PECO",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.115000002,
+      "detected_at": "2026-12-16T06:42:06.529965",
+      "auto_apply": false
+    },
+    {
+      "id": "spmc_20270115",
+      "ticker": "SPMC",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.13,
+      "source_url": "https://stockanalysis.com/stocks/spmc/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:SPMC",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.129999995,
+      "detected_at": "2026-12-16T06:42:06.530007",
+      "auto_apply": false
+    }
+  ]
 }
