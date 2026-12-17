@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:51:39.131179",
+  "generated_at": "2026-12-17T14:25:46.529013",
   "additions": [
     {
       "id": "bcic_20270115",
@@ -12,7 +12,7 @@
       "tv_symbol": "NASDAQ:BCIC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.0900000036,
-      "detected_at": "2026-12-16T21:51:38.788910",
+      "detected_at": "2026-12-17T14:25:46.324294",
       "auto_apply": false
     },
     {
@@ -26,7 +26,7 @@
       "tv_symbol": "NASDAQ:CSWC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.193399996,
-      "detected_at": "2026-12-16T21:51:38.788985",
+      "detected_at": "2026-12-17T14:25:46.324358",
       "auto_apply": false
     },
     {
@@ -40,7 +40,35 @@
       "tv_symbol": "NYSE:EPR",
       "tv_ex_date": "2026-12-31",
       "tv_amount": 0.310000002,
-      "detected_at": "2026-12-16T21:51:38.789036",
+      "detected_at": "2026-12-17T14:25:46.324399",
+      "auto_apply": false
+    },
+    {
+      "id": "gwrs_20270317",
+      "ticker": "GWRS",
+      "new_ex_date": "2027-03-17",
+      "scraped_amount": 0.07599,
+      "source_url": "https://stockanalysis.com/stocks/gwrs/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:GWRS",
+      "tv_ex_date": "2027-03-17",
+      "tv_amount": 0.0759899989,
+      "detected_at": "2026-12-17T14:25:46.324432",
+      "auto_apply": false
+    },
+    {
+      "id": "hrzn_20270119",
+      "ticker": "HRZN",
+      "new_ex_date": "2027-01-19",
+      "scraped_amount": 0.06,
+      "source_url": "https://stockanalysis.com/stocks/hrzn/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NASDAQ:HRZN",
+      "tv_ex_date": "2027-01-19",
+      "tv_amount": 0.0599999987,
+      "detected_at": "2026-12-17T14:25:46.324466",
       "auto_apply": false
     },
     {
@@ -54,7 +82,7 @@
       "tv_symbol": "NYSE:IVR",
       "tv_ex_date": "2026-12-28",
       "tv_amount": 0.119999997,
-      "detected_at": "2026-12-16T21:51:38.789082",
+      "detected_at": "2026-12-17T14:25:46.324501",
       "auto_apply": false
     },
     {
@@ -68,7 +96,7 @@
       "tv_symbol": "NASDAQ:PECO",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.115000002,
-      "detected_at": "2026-12-16T21:51:38.789124",
+      "detected_at": "2026-12-17T14:25:46.324530",
       "auto_apply": false
     },
     {
@@ -82,7 +110,7 @@
       "tv_symbol": "NYSE:SPMC",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.129999995,
-      "detected_at": "2026-12-16T21:51:38.789166",
+      "detected_at": "2026-12-17T14:25:46.324564",
       "auto_apply": false
     },
     {
@@ -96,7 +124,7 @@
       "tv_symbol": "NYSE:XRN",
       "tv_ex_date": "2026-12-22",
       "tv_amount": 0.159999996,
-      "detected_at": "2026-12-16T21:51:38.789207",
+      "detected_at": "2026-12-17T14:25:46.324610",
       "auto_apply": false
     }
   ]
