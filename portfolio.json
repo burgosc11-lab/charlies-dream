@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-15T06:58:25.328Z",
+  "_syncedAt": "2026-12-17T21:06:56.061Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -16,19 +16,6 @@
       "tier": "D"
     },
     {
-      "ticker": "XRN",
-      "price": 32.1135,
-      "dividendYieldPct": 7.01,
-      "dividendPerShare": 0.16,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-20",
-      "id": 87,
-      "shares": 2.40937,
-      "avgCost": 34.02,
-      "manualDate": false,
-      "manualDivShare": true
-    },
-    {
       "ticker": "TBLD",
       "price": 20.2942,
       "dividendYieldPct": 6.28,
@@ -41,34 +28,6 @@
       "manualDate": false,
       "manualDivShare": true,
       "tier": "A"
-    },
-    {
-      "ticker": "EPR",
-      "price": 59.7,
-      "dividendYieldPct": 6.15,
-      "dividendPerShare": 0.31,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-30",
-      "id": 142,
-      "shares": 3.189153,
-      "avgCost": 57.93,
-      "manualDate": false,
-      "manualDivShare": false,
-      "tier": "C"
-    },
-    {
-      "ticker": "IVR",
-      "price": 5.43,
-      "dividendYieldPct": 26.18,
-      "dividendPerShare": 0.12,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-24",
-      "id": 146,
-      "shares": 16.504326,
-      "avgCost": 8,
-      "manualDate": false,
-      "manualDivShare": false,
-      "tier": "B"
     },
     {
       "ticker": "APLE",
@@ -85,20 +44,6 @@
       "tier": "B"
     },
     {
-      "ticker": "GWRS",
-      "price": 7.0094,
-      "dividendYieldPct": 4.48,
-      "dividendPerShare": 0.025,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-16",
-      "id": 158,
-      "shares": 12.06214,
-      "avgCost": 6.74,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "B"
-    },
-    {
       "ticker": "ARR",
       "price": 11.65,
       "dividendYieldPct": 24.26,
@@ -111,20 +56,6 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "D"
-    },
-    {
-      "ticker": "CSWC",
-      "price": 23.565,
-      "dividendYieldPct": 12.85,
-      "dividendPerShare": 0.193,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-15",
-      "id": 166,
-      "shares": 3.521083,
-      "avgCost": 23.72,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "S"
     },
     {
       "ticker": "DOC",
@@ -183,20 +114,6 @@
       "tier": "A"
     },
     {
-      "ticker": "HRZN",
-      "price": 3.41,
-      "dividendYieldPct": 21.24,
-      "dividendPerShare": 0.09,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-16",
-      "id": 171,
-      "shares": 20.36422,
-      "avgCost": 4.35,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "D"
-    },
-    {
       "ticker": "LAND",
       "price": 6.595,
       "dividendYieldPct": 8.43,
@@ -220,20 +137,6 @@
       "id": 173,
       "shares": 2.148013,
       "avgCost": 38.09,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "A"
-    },
-    {
-      "ticker": "PECO",
-      "price": 40.76,
-      "dividendYieldPct": 3.35,
-      "dividendPerShare": 0.115,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-15",
-      "id": 174,
-      "shares": 12.363812,
-      "avgCost": 39.57,
       "manualDate": true,
       "manualDivShare": false,
       "tier": "A"
@@ -307,34 +210,6 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "S"
-    },
-    {
-      "ticker": "BCIC",
-      "price": 4.96,
-      "dividendYieldPct": 21.91,
-      "dividendPerShare": 0.09,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-15",
-      "id": 186,
-      "shares": 10.942949,
-      "avgCost": 7.7,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "D"
-    },
-    {
-      "ticker": "SPMC",
-      "price": 6.65,
-      "dividendYieldPct": 22.58,
-      "dividendPerShare": 0.13,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-15",
-      "id": 191,
-      "shares": 8.079437,
-      "avgCost": 10.98,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "D"
     },
     {
       "ticker": "DSL",
@@ -585,6 +460,131 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "A"
+    },
+    {
+      "ticker": "BCIC",
+      "price": 4.96,
+      "dividendYieldPct": 21.91,
+      "dividendPerShare": 0.09,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-15",
+      "id": 214,
+      "shares": 10.942949,
+      "avgCost": 7.7,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "D"
+    },
+    {
+      "ticker": "CSWC",
+      "price": 23.565,
+      "dividendYieldPct": 12.85,
+      "dividendPerShare": 0.193,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-15",
+      "id": 215,
+      "shares": 3.521083,
+      "avgCost": 23.72,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "S"
+    },
+    {
+      "ticker": "EPR",
+      "price": 59.7,
+      "dividendYieldPct": 6.15,
+      "dividendPerShare": 0.31,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-31",
+      "id": 216,
+      "shares": 3.189153,
+      "avgCost": 57.93,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "C"
+    },
+    {
+      "ticker": "GWRS",
+      "price": 7.0094,
+      "dividendYieldPct": 4.48,
+      "dividendPerShare": 0.025,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-03-17",
+      "id": 217,
+      "shares": 12.06214,
+      "avgCost": 6.74,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "B"
+    },
+    {
+      "ticker": "HRZN",
+      "price": 3.41,
+      "dividendYieldPct": 21.24,
+      "dividendPerShare": 0.09,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-19",
+      "id": 218,
+      "shares": 20.36422,
+      "avgCost": 4.35,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "D"
+    },
+    {
+      "ticker": "IVR",
+      "price": 5.43,
+      "dividendYieldPct": 26.18,
+      "dividendPerShare": 0.12,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-28",
+      "id": 219,
+      "shares": 16.504326,
+      "avgCost": 8,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "B"
+    },
+    {
+      "ticker": "PECO",
+      "price": 40.76,
+      "dividendYieldPct": 3.35,
+      "dividendPerShare": 0.115,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-15",
+      "id": 220,
+      "shares": 12.363812,
+      "avgCost": 39.57,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "A"
+    },
+    {
+      "ticker": "SPMC",
+      "price": 6.65,
+      "dividendYieldPct": 22.58,
+      "dividendPerShare": 0.13,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-15",
+      "id": 221,
+      "shares": 8.079437,
+      "avgCost": 10.98,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "D"
+    },
+    {
+      "ticker": "XRN",
+      "price": 32.1135,
+      "dividendYieldPct": 7.01,
+      "dividendPerShare": 0.16,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-22",
+      "id": 222,
+      "shares": 2.40937,
+      "avgCost": 34.02,
+      "manualDate": true,
+      "manualDivShare": false
     }
   ]
 }
