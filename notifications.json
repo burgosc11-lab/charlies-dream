@@ -1,23 +1,13 @@
 {
-  "generated_at": "2026-12-17T18:33:12.483245",
+  "generated_at": "2026-12-18T14:26:29.798559",
   "counts": {
-    "MATCH": 22,
+    "MATCH": 29,
     "AUTO_ADD": 0,
-    "SCRAPED_AHEAD": 9,
+    "SCRAPED_AHEAD": 0,
     "APP_AHEAD": 0,
-    "APP_NA": 11,
+    "APP_NA": 13,
     "NO_DATA": 0
   },
-  "scraped_ahead": [
-    "BCIC",
-    "CSWC",
-    "EPR",
-    "GWRS",
-    "HRZN",
-    "IVR",
-    "PECO",
-    "SPMC",
-    "XRN"
-  ],
+  "scraped_ahead": [],
   "auto_add": []
 }
