@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T14:26:25.180500",
+  "generated_at": "2026-12-19T17:46:12.338735",
   "additions": [
     {
       "id": "main_20270108",
@@ -12,7 +12,7 @@
       "tv_symbol": "NYSE:MAIN",
       "tv_ex_date": "2027-01-08",
       "tv_amount": 0.270000011,
-      "detected_at": "2026-12-19T14:26:24.924404",
+      "detected_at": "2026-12-19T17:46:12.151023",
       "auto_apply": false
     },
     {
@@ -26,7 +26,7 @@
       "tv_symbol": "NYSE:TRIN",
       "tv_ex_date": "2027-01-15",
       "tv_amount": 0.170000002,
-      "detected_at": "2026-12-19T14:26:24.924462",
+      "detected_at": "2026-12-19T17:46:12.151074",
       "auto_apply": false
     }
   ]
