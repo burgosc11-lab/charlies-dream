@@ -1,33 +1,4 @@
 {
-  "generated_at": "2026-12-19T17:46:12.338735",
-  "additions": [
-    {
-      "id": "main_20270108",
-      "ticker": "MAIN",
-      "new_ex_date": "2027-01-08",
-      "scraped_amount": 0.27,
-      "source_url": "https://www.mainstcapital.com/investors/dividends",
-      "source_official": true,
-      "tv_status": "MATCH",
-      "tv_symbol": "NYSE:MAIN",
-      "tv_ex_date": "2027-01-08",
-      "tv_amount": 0.270000011,
-      "detected_at": "2026-12-19T17:46:12.151023",
-      "auto_apply": false
-    },
-    {
-      "id": "trin_20270115",
-      "ticker": "TRIN",
-      "new_ex_date": "2027-01-15",
-      "scraped_amount": 0.17,
-      "source_url": "https://stockanalysis.com/stocks/trin/dividend/",
-      "source_official": false,
-      "tv_status": "MATCH",
-      "tv_symbol": "NYSE:TRIN",
-      "tv_ex_date": "2027-01-15",
-      "tv_amount": 0.170000002,
-      "detected_at": "2026-12-19T17:46:12.151074",
-      "auto_apply": false
-    }
-  ]
+  "generated_at": "2026-12-20T14:26:26.056745",
+  "additions": []
 }
