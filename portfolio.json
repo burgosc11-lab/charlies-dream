@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-18T06:30:00.464Z",
+  "_syncedAt": "2026-12-20T06:41:27.212Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -156,20 +156,6 @@
       "tier": "D"
     },
     {
-      "ticker": "TRIN",
-      "price": 17.47,
-      "dividendYieldPct": 11.68,
-      "dividendPerShare": 0.17,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-11",
-      "id": 176,
-      "shares": 4.967492,
-      "avgCost": 16.9,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "A"
-    },
-    {
       "ticker": "TYG",
       "price": 35.37,
       "dividendYieldPct": 16.34,
@@ -307,20 +293,6 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "A"
-    },
-    {
-      "ticker": "MAIN",
-      "price": 57.892063,
-      "dividendYieldPct": 7.64,
-      "dividendPerShare": 0.265,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-12-18",
-      "id": 203,
-      "shares": 20.528425,
-      "avgCost": 51.56,
-      "manualDate": true,
-      "manualDivShare": false,
-      "tier": "S"
     },
     {
       "ticker": "O",
@@ -585,6 +557,34 @@
       "avgCost": 34.02,
       "manualDate": true,
       "manualDivShare": false
+    },
+    {
+      "ticker": "MAIN",
+      "price": 57.892063,
+      "dividendYieldPct": 7.64,
+      "dividendPerShare": 0.265,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-08",
+      "id": 223,
+      "shares": 20.528425,
+      "avgCost": 51.56,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "S"
+    },
+    {
+      "ticker": "TRIN",
+      "price": 17.47,
+      "dividendYieldPct": 11.68,
+      "dividendPerShare": 0.17,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2027-01-15",
+      "id": 224,
+      "shares": 4.967492,
+      "avgCost": 16.9,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "A"
     }
   ]
 }
