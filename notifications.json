@@ -1,16 +1,13 @@
 {
-  "generated_at": "2026-12-19T17:46:13.265163",
+  "generated_at": "2026-12-20T14:26:27.160361",
   "counts": {
-    "MATCH": 29,
+    "MATCH": 31,
     "AUTO_ADD": 0,
-    "SCRAPED_AHEAD": 2,
+    "SCRAPED_AHEAD": 0,
     "APP_AHEAD": 0,
     "APP_NA": 11,
     "NO_DATA": 0
   },
-  "scraped_ahead": [
-    "MAIN",
-    "TRIN"
-  ],
+  "scraped_ahead": [],
   "auto_add": []
 }
