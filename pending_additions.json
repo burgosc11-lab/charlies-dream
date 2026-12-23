@@ -1,4 +1,19 @@
 {
-  "generated_at": "2026-12-22T19:59:06.918725",
-  "additions": []
+  "generated_at": "2026-12-23T14:26:26.037985",
+  "additions": [
+    {
+      "id": "aple_20261231",
+      "ticker": "APLE",
+      "new_ex_date": "2026-12-31",
+      "scraped_amount": 0.08,
+      "source_url": "https://stockanalysis.com/stocks/aple/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:APLE",
+      "tv_ex_date": "2026-12-31",
+      "tv_amount": 0.0799999982,
+      "detected_at": "2026-12-23T14:26:25.820759",
+      "auto_apply": false
+    }
+  ]
 }
