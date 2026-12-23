@@ -1,5 +1,5 @@
 {
-  "_syncedAt": "2026-12-22T17:23:45.052Z",
+  "_syncedAt": "2026-12-23T21:41:09.609Z",
   "stocks": [
     {
       "ticker": "BMA",
@@ -28,20 +28,6 @@
       "manualDate": false,
       "manualDivShare": true,
       "tier": "A"
-    },
-    {
-      "ticker": "APLE",
-      "price": 19.6,
-      "dividendYieldPct": 4.86,
-      "dividendPerShare": 0.08,
-      "paymentFrequency": "monthly",
-      "exDividendDate": "2026-11-30",
-      "id": 149,
-      "shares": 64.480143,
-      "avgCost": 14.41,
-      "manualDate": false,
-      "manualDivShare": false,
-      "tier": "B"
     },
     {
       "ticker": "ARR",
@@ -585,6 +571,20 @@
       "manualDate": true,
       "manualDivShare": false,
       "tier": "A"
+    },
+    {
+      "ticker": "APLE",
+      "price": 19.6,
+      "dividendYieldPct": 4.86,
+      "dividendPerShare": 0.08,
+      "paymentFrequency": "monthly",
+      "exDividendDate": "2026-12-31",
+      "id": 225,
+      "shares": 64.480143,
+      "avgCost": 14.41,
+      "manualDate": true,
+      "manualDivShare": false,
+      "tier": "B"
     }
   ]
 }
