@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-23T19:40:29.280479",
+  "generated_at": "2026-12-24T14:26:28.735878",
   "counts": {
     "MATCH": 23,
     "AUTO_ADD": 0,
     "SCRAPED_AHEAD": 1,
-    "APP_AHEAD": 0,
-    "APP_NA": 18,
+    "APP_AHEAD": 1,
+    "APP_NA": 17,
     "NO_DATA": 0
   },
   "scraped_ahead": [
-    "APLE"
+    "TYG"
   ],
   "auto_add": []
 }
