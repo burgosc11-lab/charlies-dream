@@ -1,19 +1,4 @@
 {
-  "generated_at": "2026-12-24T14:26:27.339978",
-  "additions": [
-    {
-      "id": "tyg_20270122",
-      "ticker": "TYG",
-      "new_ex_date": "2027-01-22",
-      "scraped_amount": 0.475,
-      "source_url": "https://stockanalysis.com/stocks/tyg/dividend/",
-      "source_official": false,
-      "tv_status": "MATCH",
-      "tv_symbol": "NYSE:TYG",
-      "tv_ex_date": "2027-01-22",
-      "tv_amount": 0.474999994,
-      "detected_at": "2026-12-24T14:26:27.115926",
-      "auto_apply": false
-    }
-  ]
+  "generated_at": "2026-12-24T19:37:48.450823",
+  "additions": []
 }
