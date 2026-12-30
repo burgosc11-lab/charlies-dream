@@ -1,4 +1,19 @@
 {
-  "generated_at": "2026-12-29T20:55:02.522636",
-  "additions": []
+  "generated_at": "2026-12-30T14:26:31.305703",
+  "additions": [
+    {
+      "id": "arr_20270115",
+      "ticker": "ARR",
+      "new_ex_date": "2027-01-15",
+      "scraped_amount": 0.24,
+      "source_url": "https://stockanalysis.com/stocks/arr/dividend/",
+      "source_official": false,
+      "tv_status": "MATCH",
+      "tv_symbol": "NYSE:ARR",
+      "tv_ex_date": "2027-01-15",
+      "tv_amount": 0.239999995,
+      "detected_at": "2026-12-30T14:26:31.059921",
+      "auto_apply": false
+    }
+  ]
 }
