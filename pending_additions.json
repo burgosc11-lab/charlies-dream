@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:26:30.057646",
+  "generated_at": "2026-12-31T20:38:40.820370",
   "additions": [
     {
       "id": "div_20261230",
@@ -12,7 +12,7 @@
       "tv_symbol": null,
       "tv_ex_date": null,
       "tv_amount": null,
-      "detected_at": "2026-12-31T14:26:29.856702",
+      "detected_at": "2026-12-31T20:38:40.589859",
       "auto_apply": false
     }
   ]
