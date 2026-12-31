@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-30T21:26:13.821363",
+  "generated_at": "2026-12-31T14:26:31.351083",
   "counts": {
-    "MATCH": 23,
+    "MATCH": 15,
     "AUTO_ADD": 0,
     "SCRAPED_AHEAD": 1,
     "APP_AHEAD": 1,
-    "APP_NA": 17,
+    "APP_NA": 25,
     "NO_DATA": 0
   },
   "scraped_ahead": [
-    "ARR"
+    "DIV"
   ],
   "auto_add": []
 }
