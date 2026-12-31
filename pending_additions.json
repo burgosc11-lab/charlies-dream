@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-30T21:26:12.802463",
+  "generated_at": "2026-12-31T14:26:30.057646",
   "additions": [
     {
-      "id": "arr_20270115",
-      "ticker": "ARR",
-      "new_ex_date": "2027-01-15",
-      "scraped_amount": 0.24,
-      "source_url": "https://stockanalysis.com/stocks/arr/dividend/",
+      "id": "div_20261230",
+      "ticker": "DIV",
+      "new_ex_date": "2026-12-30",
+      "scraped_amount": 0.1,
+      "source_url": "https://stockanalysis.com/etf/div/dividend/",
       "source_official": false,
-      "tv_status": "MATCH",
-      "tv_symbol": "NYSE:ARR",
-      "tv_ex_date": "2027-01-15",
-      "tv_amount": 0.239999995,
-      "detected_at": "2026-12-30T21:26:12.566028",
+      "tv_status": "EXEMPT",
+      "tv_symbol": null,
+      "tv_ex_date": null,
+      "tv_amount": null,
+      "detected_at": "2026-12-31T14:26:29.856702",
       "auto_apply": false
     }
   ]
