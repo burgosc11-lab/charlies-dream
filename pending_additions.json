@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T20:38:40.820370",
+  "generated_at": "2027-01-01T14:26:19.464930",
   "additions": [
     {
       "id": "div_20261230",
@@ -12,7 +12,21 @@
       "tv_symbol": null,
       "tv_ex_date": null,
       "tv_amount": null,
-      "detected_at": "2026-12-31T20:38:40.589859",
+      "detected_at": "2027-01-01T14:26:19.223322",
+      "auto_apply": false
+    },
+    {
+      "id": "jepq_20261231",
+      "ticker": "JEPQ",
+      "new_ex_date": "2026-12-31",
+      "scraped_amount": 0.7266,
+      "source_url": "https://stockanalysis.com/etf/jepq/dividend/",
+      "source_official": false,
+      "tv_status": "EXEMPT",
+      "tv_symbol": null,
+      "tv_ex_date": null,
+      "tv_amount": null,
+      "detected_at": "2027-01-01T14:26:19.223354",
       "auto_apply": false
     }
   ]
